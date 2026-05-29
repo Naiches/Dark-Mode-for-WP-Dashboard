@@ -1,0 +1,61 @@
+// ==========================================================================
+// Dark Mode for WP Dashboard — Auto Mode (prefers-color-scheme)
+// ==========================================================================
+// Wraps token definitions inside a prefers-color-scheme media query so that
+// users with dark-mode-auto get automatic OS-level dark mode without a
+// manual toggle. The component styles (core/, editor/, plugins/) are shared
+// with the always-on dark mode and imported separately.
+//
+// The body class `dark-mode-auto` is added by the plugin when the user has
+// selected "auto" mode in settings.
+// ==========================================================================
+
+@media (prefers-color-scheme: dark) {
+
+    body.wp-admin.dark-mode-auto {
+
+        // ==================================================================
+        // Design Tokens (mirrors tokens/_dark.scss)
+        // ==================================================================
+
+        --dm-bg-base:        #1a1e26;
+        --dm-adminbar-bg:    #1a1e26;
+        --dm-bg-surface:     #252a34;
+        --dm-bg-elevated:    #252a34;
+        --dm-bg-input:       #1e232c;
+        --dm-bg-hover:       #3d4555;
+        --dm-bg-active:      #4a5366;
+        --dm-text-primary:   #eceff4;
+        --dm-text-secondary: #a0aab6;
+        --dm-text-tertiary:  #6b7685;
+        --dm-text-inverse:   #1b1f27;
+        --dm-border:         #3b4252;
+        --dm-border-subtle:  #2e3440;
+        --dm-border-strong:  #4c566a;
+        --dm-accent:         #6b9cff;
+        --dm-accent-hover:   #8db4ff;
+        --dm-accent-muted:   #253a66;
+        --dm-success:        #4ade80;
+        --dm-warning:        #fbbf24;
+        --dm-error:          #f87171;
+        --dm-info:           #60a5fa;
+        --dm-shadow:         0 2px 8px rgba(0, 0, 0, 0.4);
+        --dm-shadow-lg:      0 8px 24px rgba(0, 0, 0, 0.5);
+
+        // ==================================================================
+        // WP Core CSS Custom Property Overrides
+        // ==================================================================
+
+        --wp-admin-theme-color:       var(--dm-accent);
+        --wp-admin-theme-color--rgb:  107, 156, 255;
+
+        --wp-components-color-accent:             var(--dm-accent);
+        --wp-components-color-accent-darker-10:   #5a8bee;
+        --wp-components-color-accent-darker-20:   #4a7bde;
+        --wp-components-color-background:         var(--dm-bg-surface);
+        --wp-components-color-foreground-inverted: var(--dm-text-inverse);
+
+        --wp-admin-theme-color-darker-10:  #4a7de0;
+        --wp-admin-theme-color-darker-20:  #3a6dd1;
+    }
+}

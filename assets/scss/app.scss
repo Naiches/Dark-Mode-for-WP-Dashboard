@@ -1,0 +1,33 @@
+// ==========================================================================
+// Dark Mode for WP Dashboard — Main Entry Point
+// ==========================================================================
+// Compiles all dark mode styles. Applied via body.wp-admin.dark-mode class.
+// Uses CSS custom properties (design tokens) for maintainability.
+// ==========================================================================
+
+// Tokens
+@import 'tokens/dark';
+@import 'tokens/wp-overrides';
+
+// Core admin
+@import 'core/shell';
+@import 'core/content';
+@import 'core/media';
+
+// Editor (main frame only — canvas is separate)
+@import 'editor/block-editor';
+@import 'editor/site-editor';
+
+// Plugins
+@import 'plugins/yoast-seo';
+@import 'plugins/woocommerce';
+@import 'plugins/acf';
+@import 'plugins/aioseo';
+@import 'plugins/jetpack';
+@import 'plugins/better-search-replace';
+@import 'plugins/kadence-blocks';
+@import 'plugins/wp-nested-pages';
+
+@import 'plugins/the-seo-framework';
+@import 'plugins/smartcrawl';
+@import 'plugins/smush';

@@ -1,0 +1,50 @@
+// ==========================================================================
+// WP Core CSS Custom Property Overrides
+// ==========================================================================
+// WordPress core and Gutenberg define their own CSS custom properties for
+// the admin colour scheme. We remap them to our design tokens so that core
+// components (buttons, toggles, range controls, etc.) inherit dark mode
+// automatically without selector-level overrides.
+// ==========================================================================
+
+body.wp-admin.dark-mode {
+
+    // ---- Admin theme colour (used by core buttons, active states) --------
+    --wp-admin-theme-color:       var(--dm-accent);
+    --wp-admin-theme-color--rgb:  107, 156, 255;
+
+    // ---- wp-components (Gutenberg UI layer) ------------------------------
+    --wp-components-color-accent:             var(--dm-accent);
+    --wp-components-color-accent-darker-10:   #5a8bee;
+    --wp-components-color-accent-darker-20:   #4a7bde;
+    --wp-components-color-background:         var(--dm-bg-surface);
+    // NOTE: Do NOT remap --wp-components-color-foreground — WP uses it for
+    // both text AND button hover/pressed backgrounds. Remapping it to a light
+    // color causes hover flashes. Text color is handled by direct selectors.
+    --wp-components-color-foreground-inverted: var(--dm-text-inverse);
+
+    // ---- Block editor canvas tokens (outer chrome only) ------------------
+    --wp-admin-theme-color-darker-10:  #5a8bee;
+    --wp-admin-theme-color-darker-20:  #4a7bde;
+
+    // ---- Kill transitions on components-button to prevent hover flash ----
+    // WP core sets transition: background 0.1s on buttons. During the
+    // transition, the browser interpolates through light intermediate colors.
+    .components-button {
+        transition: none !important;
+    }
+
+    // ---- Pressed button state (e.g. settings icon) ----------------------
+    .components-button.is-pressed:not(:disabled, [aria-disabled="true"]) {
+        background: var(--dm-bg-active) !important;
+        color: var(--dm-text-primary);
+
+        &:hover {
+            background: var(--dm-bg-hover) !important;
+        }
+
+        svg {
+            fill: var(--dm-text-primary);
+        }
+    }
+}

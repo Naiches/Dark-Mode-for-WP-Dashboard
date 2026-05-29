@@ -1,0 +1,890 @@
+// ==========================================================================
+// Advanced Custom Fields — Dark Mode overrides
+// ==========================================================================
+// Depth hierarchy: base (page-level) → surface (cards/panels) → elevated (dropdowns)
+// ACF uses #344054 as its primary text color — needs broad override.
+// ==========================================================================
+
+body.wp-admin.dark-mode {
+
+  // ========================================================================
+  // Global ACF text color override
+  // ========================================================================
+  // ACF hardcodes color: #344054 throughout. Override broadly.
+
+  .acf-admin-page,
+  .acf-field-group-editor,
+  .acf-settings-wrap,
+  #acf-field-group-fields,
+  #acf-field-group-locations,
+  #acf-field-group-options {
+    color: var(--dm-text-primary);
+  }
+
+  // Field group list column headers
+  .li-field-label,
+  .li-field-name,
+  .li-field-type {
+    color: var(--dm-text-primary) !important;
+  }
+
+  // Settings page headings (e.g. "Licentie informatie")
+  .acf-settings-wrap h3,
+  .acf-box h2,
+  .acf-box .inner h3,
+  .acf-postbox h2.hndle,
+  .acf-admin-page h2.hndle,
+  .post-type-acf-field-group h2.hndle,
+  .acf-admin-page .postbox .postbox-header h2,
+  .acf-admin-page #poststuff .postbox-header h2,
+  .acf-admin-page #poststuff h2.hndle {
+    color: var(--dm-text-primary) !important;
+  }
+
+  // Override ACF's own !important heading color
+  &.acf-admin-page #poststuff .postbox-header h2.hndle {
+    color: var(--dm-text-primary) !important;
+  }
+
+  // ========================================================================
+  // ACF Admin toolbar (top bar on ACF pages)
+  // ========================================================================
+
+  .acf-admin-toolbar {
+    background-color: var(--dm-bg-base);
+    border-color: var(--dm-border);
+    color: var(--dm-text-primary);
+
+    a {
+      color: var(--dm-text-primary);
+
+      &:hover {
+        color: var(--dm-accent-hover);
+      }
+    }
+
+    // ACF header nav UL — often has white bg
+    ul {
+      background-color: transparent;
+    }
+  }
+
+  // ========================================================================
+  // ACF header bar (ACF 6+)
+  // ========================================================================
+
+  .acf-headerbar {
+    background-color: var(--dm-bg-surface);
+    border-color: var(--dm-border);
+    color: var(--dm-text-primary);
+  }
+
+  // ========================================================================
+  // ACF Icons
+  // ========================================================================
+  // Icons have light backgrounds by default — override all variants.
+
+  // ACF icons use CSS mask-image — background-color IS the icon color.
+  // DO NOT set bg to a dark color or the icon becomes invisible.
+  .acf-icon {
+    color: var(--dm-text-secondary) !important;
+
+    &:hover {
+      color: var(--dm-text-primary) !important;
+    }
+  }
+
+  // Icons inside buttons need to inherit the button text color
+  .acf-btn .acf-icon {
+    background-color: currentColor !important;
+  }
+
+  // Standalone icon buttons (remove, add, etc.)
+  a.acf-icon,
+  button.acf-icon {
+    background-color: var(--dm-text-secondary) !important;
+
+    &:hover {
+      background-color: var(--dm-text-primary) !important;
+    }
+
+    &.dark {
+      background: var(--dm-bg-hover) !important;
+      color: var(--dm-text-primary) !important;
+
+      &:hover {
+        background: var(--dm-bg-active) !important;
+      }
+    }
+
+    &.-clear {
+      background: transparent !important;
+      color: var(--dm-text-secondary) !important;
+
+      &:hover {
+        color: var(--dm-text-primary) !important;
+      }
+    }
+  }
+
+  // Drag handle / sortable order number
+  .acf-icon.acf-sortable-handle {
+    background-color: var(--dm-bg-surface) !important;
+    color: var(--dm-text-secondary) !important;
+  }
+
+  .acf-icon-dots-grid {
+    background-color: var(--dm-text-tertiary) !important;
+  }
+
+  // ACF postbox header actions — unify colors and alignment
+  .acf-postbox .postbox-header .handle-actions {
+    display: flex;
+    align-items: center;
+
+    .acf-hndle-cog {
+      display: inline-block !important;
+      color: var(--dm-text-primary) !important;
+      font-size: 16px;
+      width: 28px;
+      height: 28px;
+      line-height: 28px;
+      text-align: center;
+    }
+
+    .handle-order-higher,
+    .handle-order-lower {
+      color: var(--dm-text-primary) !important;
+
+      .order-higher-indicator,
+      .order-lower-indicator {
+        color: var(--dm-text-primary) !important;
+      }
+    }
+
+    .handlediv {
+      color: var(--dm-text-primary) !important;
+    }
+  }
+
+  // oEmbed field, image field, file field — white containers
+  .acf-oembed,
+  .acf-image-uploader,
+  .acf-file-uploader,
+  .acf-gallery {
+    background-color: var(--dm-bg-surface) !important;
+    border-color: var(--dm-border) !important;
+
+    .canvas,
+    .canvas-media {
+      background-color: var(--dm-bg-base) !important;
+    }
+
+    .title {
+      border-color: var(--dm-border) !important;
+    }
+
+    .file-wrap,
+    .file-info,
+    .file-icon {
+      background-color: var(--dm-bg-surface) !important;
+      color: var(--dm-text-primary);
+    }
+
+    .hide-if-value,
+    .show-if-value {
+      background-color: var(--dm-bg-surface) !important;
+    }
+  }
+
+  // Flexible content / repeater layout settings
+  .acf-field-layout-settings,
+  .acf-field-setting-fc_layout,
+  .acf-field-settings-fc_head,
+  .acf-fc-meta,
+  .acf-input-sub,
+  .acf-sub-field-list-header,
+  .acf-field-list-wrap.acf-is-subfields {
+    background-color: var(--dm-bg-surface) !important;
+    border-color: var(--dm-border) !important;
+    color: var(--dm-text-primary);
+  }
+
+  .acf-fc-layout-label {
+    color: var(--dm-text-primary) !important;
+  }
+
+  .acf-fc-meta li {
+    border-color: var(--dm-border) !important;
+  }
+
+  .acf-btn-tertiary {
+    background-color: transparent !important;
+    border-color: var(--dm-border) !important;
+    color: var(--dm-text-secondary) !important;
+
+    &:hover {
+      background-color: var(--dm-bg-hover) !important;
+      color: var(--dm-text-primary) !important;
+    }
+  }
+
+  // ACF uses ultra-high specificity for FC layout buttons — must match exactly
+  &.post-type-acf-field-group button.acf-btn.acf-btn-tertiary.acf-field-setting-fc-delete,
+  &.post-type-acf-field-group button.acf-btn.acf-btn-tertiary.acf-field-setting-fc-duplicate {
+    background-color: var(--dm-bg-surface) !important;
+    border-color: var(--dm-border) !important;
+    box-shadow: none !important;
+  }
+
+  .acf-toggle-fc-layout {
+    background-color: transparent !important;
+    color: var(--dm-text-primary) !important;
+  }
+
+  // ========================================================================
+  // ACF front-end fields (post edit screen) — flexible content, repeater, etc.
+  // ========================================================================
+
+  .acf-flexible-content,
+  .acf-flexible-content .layout,
+  .acf-flexible-content .acf-fc-layout-handle,
+  .acf-flexible-content .acf-fc-layout-actions-wrap,
+  .acf-flexible-content .acf-fc-layout-controls,
+  .acf-flexible-content .acf-fields,
+  .acf-flexible-content .no-value-message,
+  .acf-flexible-content .acf-actions,
+  .acf-flexible-content .clones {
+    background-color: var(--dm-bg-surface) !important;
+    color: var(--dm-text-primary) !important;
+    border-color: var(--dm-border) !important;
+  }
+
+  .acf-fc-layout-order {
+    background-color: var(--dm-bg-hover) !important;
+    color: var(--dm-text-secondary) !important;
+  }
+
+  .acf-fc-layout-controls a {
+    color: var(--dm-text-secondary) !important;
+
+    .acf-icon {
+      background-color: var(--dm-text-secondary) !important;
+    }
+
+    &:hover {
+      color: var(--dm-text-primary) !important;
+
+      .acf-icon {
+        background-color: var(--dm-text-primary) !important;
+      }
+    }
+  }
+
+  .acf-fc-top-actions {
+    background-color: var(--dm-bg-surface) !important;
+    border-color: var(--dm-border) !important;
+  }
+
+  // Repeater fields on post edit
+  .acf-repeater,
+  .acf-repeater .acf-actions {
+    background-color: var(--dm-bg-surface) !important;
+    border-color: var(--dm-border) !important;
+  }
+
+  .acf-table {
+    background-color: var(--dm-bg-surface) !important;
+    border-color: var(--dm-border) !important;
+
+    thead {
+      background-color: var(--dm-bg-base) !important;
+    }
+
+    th, td {
+      border-color: var(--dm-border) !important;
+      color: var(--dm-text-primary);
+    }
+
+    .acf-row-handle {
+      background-color: transparent !important;
+      color: var(--dm-text-secondary);
+
+      .acf-row-number {
+        color: var(--dm-text-tertiary);
+      }
+    }
+  }
+
+  // ACF tooltips and popups
+  .acf-tooltip,
+  .acf-fc-popup {
+    background-color: var(--dm-bg-elevated) !important;
+    border-color: var(--dm-border) !important;
+    color: var(--dm-text-primary) !important;
+
+    ul li a {
+      color: var(--dm-text-primary) !important;
+
+      &:hover {
+        background-color: var(--dm-bg-hover) !important;
+      }
+    }
+  }
+
+  // ACF settings tab bar (Locatieregels, Presentatie, etc.)
+  .acf-tab-group,
+  .acf-field-settings-tab-bar {
+    border-color: var(--dm-border) !important;
+
+    li a,
+    .acf-tab-button {
+      color: var(--dm-text-secondary) !important;
+      background: transparent !important;
+
+      &:hover {
+        color: var(--dm-text-primary) !important;
+      }
+    }
+
+    li.active a,
+    li.active .acf-tab-button {
+      color: var(--dm-text-primary) !important;
+      border-color: var(--dm-accent-muted) !important;
+    }
+  }
+
+  // Rule groups (conditional logic + location rules)
+  .rule-groups .rule-group {
+    background-color: var(--dm-bg-surface) !important;
+    border-color: var(--dm-border);
+  }
+
+  // ACF hover overrides (acf-global.min.css sets light hovers)
+  // NOTE: .acf-internal-post-type and .acf-admin-page are body classes, use & to target same element
+  &.acf-internal-post-type .wp-list-table tr:hover,
+  &.acf-internal-post-type .wp-list-table tr:focus-within,
+  &.acf-internal-post-type #the-list tr:hover td,
+  &.acf-internal-post-type #the-list tr:hover th {
+    background-color: var(--dm-bg-hover) !important;
+  }
+
+  &.acf-admin-page .button:hover,
+  .acf-btn.acf-btn-secondary:hover {
+    background-color: var(--dm-bg-hover) !important;
+    color: var(--dm-text-primary) !important;
+  }
+
+  a.acf-icon:hover,
+  a.acf-icon.-minus:hover,
+  a.acf-icon.-cancel:hover {
+    background-color: var(--dm-text-primary) !important;
+  }
+
+  .acf-btn.acf-delete-field-group:hover {
+    background-color: rgba(248, 113, 113, 0.15) !important;
+    color: var(--dm-error) !important;
+  }
+
+  // ACF buttons
+  .acf-btn.disabled,
+  .acf-btn[disabled],
+  .acf-publish.disabled {
+    background-color: var(--dm-bg-surface) !important;
+    border-color: var(--dm-border) !important;
+    color: var(--dm-text-tertiary) !important;
+    opacity: 0.7;
+  }
+
+  // Field type icon in field group editor
+  .field-type-icon {
+    background-color: var(--dm-bg-base) !important;
+    color: var(--dm-text-secondary);
+  }
+
+  // ========================================================================
+  // Field group editor
+  // ========================================================================
+
+  #acf-field-group-fields .acf-field-list-wrap {
+    background-color: var(--dm-bg-base);
+    border-color: var(--dm-border);
+    color: var(--dm-text-primary);
+
+    .acf-field-list {
+      background-color: var(--dm-bg-base);
+      border-color: var(--dm-border);
+
+      .no-fields-message {
+        background-color: var(--dm-bg-base);
+        border-color: var(--dm-border);
+        color: var(--dm-text-secondary);
+      }
+
+      .acf-field-object {
+        background-color: var(--dm-bg-surface) !important;
+        border-color: var(--dm-border);
+
+        .handle {
+          background-color: var(--dm-bg-surface) !important;
+          border-color: var(--dm-border);
+          color: var(--dm-text-primary);
+
+          &:hover {
+            background-color: var(--dm-bg-hover) !important;
+          }
+
+          li {
+            color: var(--dm-text-primary);
+          }
+        }
+
+        .settings {
+          background-color: var(--dm-bg-surface) !important;
+          border-color: var(--dm-border);
+          color: var(--dm-text-primary);
+
+          .acf-field {
+            border-color: var(--dm-border);
+          }
+
+          .acf-label label {
+            color: var(--dm-text-primary);
+          }
+
+          .acf-label p {
+            color: var(--dm-text-secondary);
+          }
+        }
+      }
+    }
+
+    // Field list header row
+    .acf-thead {
+      background-color: var(--dm-bg-surface);
+      border-color: var(--dm-border);
+      color: var(--dm-text-primary);
+
+      li {
+        color: var(--dm-text-primary);
+      }
+    }
+
+    // Field list footer
+    .acf-tfoot {
+      background-color: var(--dm-bg-surface);
+      border-color: var(--dm-border);
+      color: var(--dm-text-primary);
+    }
+  }
+
+  // ========================================================================
+  // Location & option rules
+  // ========================================================================
+
+  #acf-field-group-locations,
+  #acf-field-group-options {
+    .acf-field {
+      border-color: var(--dm-border);
+
+      &::before {
+        background-color: var(--dm-bg-base);
+        border-color: var(--dm-border);
+        color: var(--dm-text-primary);
+      }
+    }
+
+    // Location rule groups — elevated card
+    .rule-groups .rule-group {
+      background-color: var(--dm-bg-surface) !important;
+      border-color: var(--dm-border);
+    }
+  }
+
+  // ========================================================================
+  // Switches & toggle
+  // ========================================================================
+
+  .acf-switch {
+    background-color: var(--dm-bg-hover) !important;
+    border-color: var(--dm-border) !important;
+    color: var(--dm-text-primary);
+
+    &.-on {
+      background-color: var(--dm-accent-muted) !important;
+      border-color: var(--dm-accent-muted) !important;
+      color: var(--dm-text-primary) !important;
+    }
+
+    .acf-switch-slider {
+      background-color: var(--dm-text-secondary) !important;
+    }
+  }
+
+  // ========================================================================
+  // Input prepend & append
+  // ========================================================================
+
+  .acf-input-prepend {
+    background-color: var(--dm-bg-surface);
+    border-color: var(--dm-border);
+    color: var(--dm-text-secondary);
+  }
+
+  .acf-input-append {
+    background-color: var(--dm-bg-surface);
+    border-color: var(--dm-border);
+    color: var(--dm-text-secondary);
+  }
+
+  // ========================================================================
+  // Import / Export tools
+  // ========================================================================
+
+  #acf-admin-tool-export .acf-fields,
+  #acf-admin-tool-import .acf-fields {
+    background-color: var(--dm-bg-surface);
+    border-color: var(--dm-border);
+    color: var(--dm-text-primary);
+  }
+
+  // ========================================================================
+  // ACF Box (generic panel container)
+  // ========================================================================
+
+  .acf-box {
+    background-color: var(--dm-bg-surface) !important;
+    border-color: var(--dm-border);
+    color: var(--dm-text-primary) !important;
+
+    .title {
+      background-color: var(--dm-bg-surface) !important;
+      border-color: var(--dm-border);
+      color: var(--dm-text-primary);
+
+      h3 {
+        color: var(--dm-text-primary) !important;
+      }
+    }
+
+    .inner {
+      border-color: var(--dm-border);
+      color: var(--dm-text-primary) !important;
+
+      table, th, td, label, p, span, h4, code, li {
+        color: var(--dm-text-primary) !important;
+      }
+
+      code {
+        background-color: var(--dm-bg-base) !important;
+      }
+    }
+  }
+
+  // ========================================================================
+  // License status box
+  // ========================================================================
+
+  .acf-license-status-wrap {
+    background-color: var(--dm-bg-surface) !important;
+    border-color: var(--dm-border);
+    color: var(--dm-text-primary);
+  }
+
+  // ========================================================================
+  // WP Engine promo banner
+  // ========================================================================
+
+  .acf-wp-engine {
+    background-color: var(--dm-bg-surface) !important;
+    border-color: var(--dm-border);
+    color: var(--dm-text-primary);
+
+    a {
+      color: var(--dm-accent);
+    }
+  }
+
+  // ========================================================================
+  // Post edit screen — ACF field groups in postboxes
+  // ========================================================================
+
+  #poststuff .postbox {
+
+    // ACF thead inside postboxes
+    .acf-thead {
+      background-color: var(--dm-bg-surface);
+      border-color: var(--dm-border);
+      color: var(--dm-text-primary);
+
+      li {
+        color: var(--dm-text-primary);
+      }
+    }
+
+    // Field objects inside postboxes
+    .acf-field-list .acf-field-object {
+      .handle,
+      .settings {
+        background-color: var(--dm-bg-base);
+        border-color: var(--dm-border);
+        color: var(--dm-text-primary);
+      }
+    }
+
+    // Tab wrap
+    .acf-tab-wrap {
+      background-color: var(--dm-bg-surface);
+      border-color: var(--dm-border);
+
+      ul {
+        background-color: transparent;
+      }
+
+      ul li a {
+        color: var(--dm-text-primary);
+
+        &:hover {
+          color: var(--dm-accent);
+        }
+      }
+
+      ul li.active a {
+        background-color: var(--dm-bg-base);
+        color: var(--dm-accent);
+      }
+    }
+
+    // Switches inside postboxes
+    .acf-switch {
+      background-color: var(--dm-bg-surface);
+      border-color: var(--dm-border);
+      color: var(--dm-text-primary);
+
+      &.-on {
+        background-color: var(--dm-accent);
+        border-color: var(--dm-accent);
+        color: #fff !important;
+      }
+    }
+
+    // Button groups
+    .acf-button-group label {
+      background-color: var(--dm-bg-surface);
+      border-color: var(--dm-border);
+      color: var(--dm-text-primary);
+
+      &.selected {
+        background-color: var(--dm-accent);
+        border-color: var(--dm-accent);
+        color: #fff !important;
+      }
+    }
+
+    // Nested field group fields
+    .acf-field-group .acf-fields {
+      background-color: var(--dm-bg-surface);
+      border-color: var(--dm-border);
+      color: var(--dm-text-primary);
+    }
+  }
+
+  // ========================================================================
+  // ACF Select2 overrides
+  // ========================================================================
+  // ACF bundles its own Select2 — these selectors target ACF-specific context.
+
+  .acf-field {
+    .select2-container--default {
+      .select2-selection--single,
+      .select2-selection--multiple {
+        background-color: var(--dm-bg-input);
+        border-color: var(--dm-border);
+        color: var(--dm-text-primary);
+      }
+
+      .select2-selection__rendered {
+        background-color: var(--dm-bg-input) !important;
+        color: var(--dm-text-primary);
+      }
+
+      .select2-selection__arrow {
+        background-color: transparent;
+      }
+
+      .select2-selection__choice {
+        background-color: var(--dm-bg-surface);
+        border-color: var(--dm-border);
+        color: var(--dm-text-primary);
+      }
+
+      .select2-search__field {
+        background-color: var(--dm-bg-input);
+        color: var(--dm-text-primary);
+      }
+    }
+  }
+
+  // Select2 dropdown (rendered at body level, scoped to ACF via parent class)
+  .select2-container--default .select2-dropdown {
+    background-color: var(--dm-bg-elevated);
+    border-color: var(--dm-border);
+    color: var(--dm-text-primary);
+
+    .select2-results__group {
+      background-color: var(--dm-bg-base) !important;
+      color: var(--dm-text-secondary) !important;
+    }
+
+    .select2-results__option {
+      color: var(--dm-text-primary);
+
+      &--highlighted {
+        background-color: var(--dm-bg-hover);
+        color: var(--dm-text-primary);
+      }
+    }
+
+    .select2-search__field {
+      background-color: var(--dm-bg-input);
+      border-color: var(--dm-border);
+      color: var(--dm-text-primary);
+    }
+  }
+
+  // ========================================================================
+  // ACF fields on edit screens — general
+  // ========================================================================
+
+  .acf-fields {
+    > .acf-field {
+      border-color: var(--dm-border);
+
+      .acf-label label {
+        color: var(--dm-text-primary);
+      }
+
+      .acf-label .description {
+        color: var(--dm-text-secondary);
+      }
+    }
+  }
+
+  // ========================================================================
+  // ACF header nav ULs (catch-all for unstyled white ULs)
+  // ========================================================================
+
+  .acf-admin-page {
+    ul:not([class]) {
+      background-color: transparent;
+    }
+  }
+
+  .acf-internal-post-type .subsubsub {
+    background-color: transparent;
+  }
+
+  // ========================================================================
+  // ACF repeater & flexible content
+  // ========================================================================
+
+  .acf-repeater {
+    .acf-row {
+      border-color: var(--dm-border);
+
+      &:hover {
+        background-color: var(--dm-bg-hover);
+      }
+    }
+
+    .acf-row-handle {
+      background-color: var(--dm-bg-base);
+      border-color: var(--dm-border);
+      color: var(--dm-text-secondary);
+    }
+
+    > table > thead > tr > th {
+      background-color: var(--dm-bg-surface);
+      border-color: var(--dm-border);
+      color: var(--dm-text-primary);
+    }
+  }
+
+  .acf-flexible-content {
+    .layout {
+      border-color: var(--dm-border);
+
+      .acf-fc-layout-handle {
+        background-color: var(--dm-bg-surface);
+        border-color: var(--dm-border);
+        color: var(--dm-text-primary);
+      }
+    }
+  }
+
+  // ========================================================================
+  // ACF relationship field
+  // ========================================================================
+
+  .acf-relationship {
+    .list,
+    .filters {
+      background-color: var(--dm-bg-input);
+      border-color: var(--dm-border);
+    }
+
+    .list .acf-rel-item {
+      color: var(--dm-text-primary);
+
+      &:hover {
+        background-color: var(--dm-bg-hover);
+      }
+    }
+  }
+
+  // ========================================================================
+  // ACF gallery
+  // ========================================================================
+
+  .acf-gallery {
+    background-color: var(--dm-bg-base);
+    border-color: var(--dm-border);
+
+    .acf-gallery-toolbar {
+      background-color: var(--dm-bg-surface);
+      border-color: var(--dm-border);
+    }
+
+    .acf-gallery-side {
+      background-color: var(--dm-bg-surface);
+      border-color: var(--dm-border);
+      color: var(--dm-text-primary);
+    }
+  }
+
+  // ========================================================================
+  // ACF WYSIWYG field
+  // ========================================================================
+
+  .acf-field-wysiwyg {
+    .wp-editor-container {
+      border-color: var(--dm-border);
+    }
+  }
+
+  // ========================================================================
+  // ACF color picker swatch
+  // ========================================================================
+
+  .acf-color-picker .wp-color-result {
+    border-color: var(--dm-border);
+  }
+
+  // ========================================================================
+  // WP Spinner (minor — usually hidden, but can flash)
+  // ========================================================================
+
+  .acf-admin-page .spinner {
+    background-color: transparent;
+  }
+}

@@ -1,0 +1,610 @@
+// Yoast SEO - Dark Mode overrides
+// Covers: metabox, settings pages, notifications, yst-* utility classes
+
+body.wp-admin.dark-mode {
+
+  // Metabox
+  #wpseo_meta .postbox-header:hover {
+    background-color: var(--dm-bg-surface);
+  }
+
+  .wpseo-metabox-content {
+    .wpseo-metabox-menu {
+      background-color: var(--dm-bg-surface);
+
+      ul li {
+        background-color: var(--dm-bg-elevated);
+        color: var(--dm-text-primary);
+
+        &.active a,
+        &:hover a {
+          background-color: var(--dm-bg-surface);
+          color: var(--dm-text-primary);
+        }
+      }
+    }
+
+    .wpseo-meta-section {
+      button {
+        background-color: var(--dm-bg-surface);
+        color: var(--dm-text-primary);
+      }
+
+      div {
+        background-color: var(--dm-bg-base);
+        color: var(--dm-text-primary);
+      }
+
+      input {
+        background-color: var(--dm-bg-input);
+      }
+    }
+
+    #yoast-snippet-preview-container {
+      background-color: var(--dm-bg-elevated);
+
+      div {
+        background-color: var(--dm-bg-elevated);
+        color: var(--dm-text-primary);
+      }
+    }
+
+    .wpseo-meta-section-react.active,
+    .wpseo-meta-section.active {
+      background-color: var(--dm-bg-surface);
+      color: var(--dm-text-primary);
+    }
+
+    .collapsible-header,
+    .collapsible-header button {
+      background-color: var(--dm-bg-elevated);
+      color: var(--dm-text-primary);
+    }
+
+    legend,
+    .yoast-field-group__title {
+      color: var(--dm-text-primary);
+    }
+
+    div[role="listbox"] {
+      background-color: var(--dm-bg-elevated);
+      border-color: var(--dm-border);
+      color: var(--dm-text-primary);
+      box-shadow: 0 5px 5px 5px var(--dm-bg-surface);
+    }
+
+    div[aria-selected="true"] {
+      background-color: var(--dm-bg-active);
+    }
+
+    progress {
+      background-color: #000;
+      border-color: #000;
+    }
+
+    #snippet-editor-field-slug {
+      background-color: var(--dm-bg-input);
+    }
+
+    #yoast-get-related-keyphrases-metabox {
+      background-color: var(--dm-accent);
+      border-color: var(--dm-accent);
+      color: var(--dm-text-primary);
+    }
+  }
+
+  // Yoast select (React Select)
+  .yoast-select__control {
+    border-color: var(--dm-border);
+  }
+
+  .yoast-select-container,
+  .yoast-select__menu {
+    background-color: var(--dm-bg-elevated);
+
+    .yoast-select__option {
+      &:hover,
+      &.yoast-select__option--is-focused {
+        background-color: var(--dm-bg-hover);
+        color: var(--dm-text-primary);
+      }
+    }
+
+    .yoast-select__control--menu-is-open,
+    .yoast-select__control--is-focused {
+      box-shadow: none;
+    }
+  }
+
+  .yoast-field-group__select select:focus,
+  .yoast-field-group select:focus {
+    box-shadow: none;
+  }
+
+  // Yoast promo / upsell
+  .yoast-list--usp li {
+    color: var(--dm-text-primary);
+  }
+
+  .yoast-promo-extension {
+    background-color: var(--dm-bg-surface);
+    border-color: var(--dm-border);
+    color: var(--dm-text-primary);
+  }
+
+  .yoast_premium_upsell {
+    border-color: var(--dm-border);
+    background-color: var(--dm-bg-surface);
+  }
+
+  .yoast-button-upsell {
+    color: var(--dm-bg-elevated);
+  }
+
+  .yoast-sidebar__section {
+    border-color: var(--dm-border);
+    background-color: var(--dm-bg-surface);
+  }
+
+  // Notifications
+  .yoast-notifications .yoast-container {
+    background-color: var(--dm-bg-surface);
+    border-color: var(--dm-border);
+
+    h3.yoast-notifications-header {
+      border-bottom-color: var(--dm-border);
+      background-color: var(--dm-bg-elevated);
+    }
+
+    .yoast-notification {
+      border-left: 4px solid var(--dm-border);
+      background: var(--dm-bg-elevated);
+    }
+  }
+
+  // Notices
+  .notice-yoast {
+    background-color: var(--dm-bg-surface);
+    border-color: var(--dm-border);
+    color: var(--dm-text-primary);
+  }
+
+  // Toggle switches
+  .switch-light.switch-yoast-seo > span,
+  .switch-toggle.switch-yoast-seo {
+    border-color: var(--dm-border);
+    background-color: var(--dm-bg-elevated);
+  }
+
+  .switch-light.switch-yoast-seo input:checked ~ span span:first-child,
+  .switch-light.switch-yoast-seo span span,
+  .switch-toggle.switch-yoast-seo label {
+    color: var(--dm-text-primary);
+  }
+
+  .switch-light.switch-yoast-seo a,
+  .switch-toggle.switch-yoast-seo a {
+    background-color: var(--dm-accent);
+    border-color: var(--dm-accent);
+  }
+
+  .switch-candy a {
+    box-shadow: none;
+  }
+
+  // Yoast yst-* utility classes (newer UI)
+  .yst-bg-white {
+    background-color: var(--dm-bg-surface) !important;
+    color: var(--dm-text-primary) !important;
+  }
+
+  .yst-text-gray-900,
+  .yst-text-gray-800,
+  .yst-text-gray-700,
+  .yst-text-gray-600,
+  .yst-text-gray-500 {
+    color: var(--dm-text-primary) !important;
+  }
+
+  .yst-root {
+    background-color: var(--dm-bg-base);
+    color: var(--dm-text-primary);
+
+    .yst-input {
+      background-color: var(--dm-bg-input) !important;
+      border-color: var(--dm-border) !important;
+      color: var(--dm-text-primary) !important;
+    }
+
+    .yst-card {
+      background-color: var(--dm-bg-surface) !important;
+      color: var(--dm-text-primary) !important;
+    }
+  }
+
+  // Integrations page
+  #wpseo-integrations .yst-grid .yst-flex-col {
+    background-color: var(--dm-bg-elevated) !important;
+    color: var(--dm-text-primary) !important;
+
+    span {
+      color: var(--dm-text-primary) !important;
+    }
+  }
+
+  // Settings pages (wpseo_content_wrapper)
+  .wpseo_content_wrapper {
+    .tab-block.search-appearance {
+      background-color: var(--dm-bg-surface);
+    }
+
+    #separator input.radio:checked + label {
+      border-color: var(--dm-accent);
+      background-color: var(--dm-bg-elevated);
+    }
+
+    .collapsible-header,
+    .collapsible-header button {
+      background-color: var(--dm-bg-elevated);
+      border-color: var(--dm-border);
+      color: var(--dm-text-primary);
+    }
+
+    .yoast-field-group__title {
+      color: var(--dm-text-primary);
+    }
+
+    .wpseo-admin-submit.wpseo-admin-submit-fixed {
+      background-color: var(--dm-bg-elevated);
+    }
+
+    .yoast-styled-select::after {
+      border-color: var(--dm-text-primary) transparent transparent;
+    }
+
+    div[role="listbox"] {
+      background-color: var(--dm-bg-elevated);
+      border-color: var(--dm-border);
+      color: var(--dm-text-primary);
+      box-shadow: 0 5px 5px 5px var(--dm-bg-surface);
+    }
+
+    div[aria-selected="true"] {
+      background-color: var(--dm-bg-active);
+    }
+  }
+
+  // Admin page tab blocks
+  .wpseo-admin-page .tab-block {
+    color: var(--dm-text-primary) !important;
+
+    .yst-replacevar__editor {
+      background-color: var(--dm-bg-input) !important;
+      border-color: var(--dm-border) !important;
+      color: var(--dm-text-primary) !important;
+    }
+
+    .yoast-image-select__preview--no-preview {
+      background-color: var(--dm-text-secondary) !important;
+    }
+
+    #knowledge-graph-company-warning * {
+      background-color: var(--dm-bg-elevated) !important;
+      border-color: var(--dm-border) !important;
+      color: var(--dm-text-primary) !important;
+    }
+
+    .yoast-button-upsell {
+      color: #000 !important;
+    }
+  }
+
+  // ======================================================================
+  // New Yoast UI (yst-* Tailwind utility classes)
+  // ======================================================================
+
+  // Paper cards — elevated above the base background
+  .yst-paper {
+    background-color: var(--dm-bg-surface) !important;
+    color: var(--dm-text-primary) !important;
+    box-shadow: none !important;
+    border: 1px solid var(--dm-border-subtle) !important;
+  }
+
+  // Sidebar navigation
+  .yst-sidebar-navigation__sidebar {
+    background-color: var(--dm-bg-base);
+  }
+
+  .yst-sidebar-navigation__collapsible-button {
+    color: var(--dm-text-secondary) !important;
+
+    &:hover {
+      color: var(--dm-text-primary) !important;
+    }
+  }
+
+  .yst-sidebar-navigation__link {
+    color: var(--dm-text-secondary) !important;
+
+    &:hover {
+      color: var(--dm-text-primary) !important;
+      background-color: var(--dm-bg-hover) !important;
+    }
+  }
+
+  .yst-sidebar-navigation__link.yst-sidebar-navigation__item--active,
+  .yst-sidebar-navigation__link[class*="--active"] {
+    background-color: var(--dm-bg-active) !important;
+    color: var(--dm-text-primary) !important;
+  }
+
+  // Tailwind text utility overrides — slate palette
+  .yst-text-slate-900,
+  .yst-text-slate-800,
+  .yst-text-slate-700 {
+    color: var(--dm-text-primary) !important;
+  }
+
+  .yst-text-slate-600,
+  .yst-text-slate-500 {
+    color: var(--dm-text-secondary) !important;
+  }
+
+  .yst-text-slate-400,
+  .yst-text-slate-300 {
+    color: var(--dm-text-tertiary) !important;
+  }
+
+  // Tailwind bg utility overrides (including sm:/md:/lg: responsive variants)
+  .yst-bg-slate-50,
+  [class*="yst-bg-slate-50"] {
+    background-color: var(--dm-bg-base) !important;
+  }
+
+  .yst-bg-slate-100,
+  .yst-bg-slate-200,
+  [class*="yst-bg-slate-100"],
+  [class*="yst-bg-slate-200"] {
+    background-color: var(--dm-bg-hover) !important;
+  }
+
+  // Tailwind border utility overrides
+  .yst-border-slate-200,
+  .yst-border-slate-300 {
+    border-color: var(--dm-border) !important;
+  }
+
+  // Buttons
+  .yst-button--secondary {
+    background-color: var(--dm-bg-base) !important;
+    border-color: var(--dm-border) !important;
+    color: var(--dm-text-primary) !important;
+
+    &:hover {
+      background-color: var(--dm-bg-hover) !important;
+    }
+  }
+
+  .yst-button--disabled,
+  .yst-button[disabled] {
+    background-color: var(--dm-bg-base) !important;
+    border-color: var(--dm-border-subtle) !important;
+    color: var(--dm-text-tertiary) !important;
+  }
+
+  // Toggle switches (new UI)
+  .yst-toggle {
+    background-color: var(--dm-bg-hover) !important;
+
+    &.yst-toggle--checked,
+    &[aria-checked="true"] {
+      background-color: var(--dm-accent) !important;
+    }
+
+    &.yst-toggle--disabled {
+      background-color: var(--dm-bg-base) !important;
+    }
+  }
+
+  // Alerts
+  .yst-alert--info {
+    background-color: var(--dm-accent-muted) !important;
+    color: var(--dm-text-primary) !important;
+    border-color: var(--dm-border) !important;
+  }
+
+  .yst-alert--warning {
+    background-color: rgba(251, 191, 36, 0.15) !important;
+    color: var(--dm-text-primary) !important;
+  }
+
+  .yst-alert--success {
+    background-color: rgba(74, 222, 128, 0.15) !important;
+    color: var(--dm-text-primary) !important;
+  }
+
+  // Step indicators / progress
+  .yst-step__circle {
+    background-color: var(--dm-bg-base) !important;
+    border-color: var(--dm-border) !important;
+    color: var(--dm-text-secondary);
+  }
+
+  .yst-progress-bar {
+    background-color: var(--dm-bg-hover) !important;
+  }
+
+  // First time configuration notice
+  #yoast-first-time-configuration-notice,
+  .yoast-general-page-notice {
+    background-color: var(--dm-bg-surface) !important;
+    border-color: var(--dm-border) !important;
+    color: var(--dm-text-primary) !important;
+  }
+
+  // Inputs in Yoast settings
+  .yst-root input[type="text"],
+  .yst-root input[type="url"],
+  .yst-root input[type="number"],
+  .yst-root input[type="email"],
+  .yst-root textarea,
+  .yst-root select {
+    background-color: var(--dm-bg-input) !important;
+    border-color: var(--dm-border) !important;
+    color: var(--dm-text-primary) !important;
+  }
+
+  // Yoast issue count badges in admin menu
+  .yoast-issues-count {
+    color: var(--dm-text-primary) !important;
+  }
+
+  // Yoast notification headers in sidebar
+  .notice-yoast__header-heading {
+    color: var(--dm-text-primary) !important;
+  }
+
+  // HR separators
+  .yst-root hr {
+    background-color: var(--dm-border) !important;
+    border-color: var(--dm-border) !important;
+  }
+
+  // Dropdown / Select menus in new UI
+  .yst-select__button,
+  .yst-select-field__button {
+    background-color: var(--dm-bg-input) !important;
+    border-color: var(--dm-border) !important;
+    color: var(--dm-text-primary) !important;
+  }
+
+  .yst-select__menu,
+  .yst-autocomplete__options {
+    background-color: var(--dm-bg-elevated) !important;
+    border-color: var(--dm-border) !important;
+
+    [class*="option"] {
+      color: var(--dm-text-primary);
+
+      &:hover,
+      &[aria-selected="true"] {
+        background-color: var(--dm-bg-hover) !important;
+      }
+    }
+  }
+
+  // Feature cards on settings pages
+  .yst-root [class*="card"] {
+    color: var(--dm-text-primary);
+  }
+
+  // Link colors in Yoast
+  .yst-root a:not(.yst-button) {
+    color: var(--dm-accent);
+
+    &:hover {
+      color: var(--dm-accent-hover);
+    }
+  }
+
+  // Labels
+  .yst-label {
+    color: var(--dm-text-primary) !important;
+  }
+
+  // Autocomplete / validation inputs
+  .yst-autocomplete__button,
+  .yst-validation-input__input {
+    background-color: var(--dm-bg-input) !important;
+    border-color: var(--dm-border) !important;
+    color: var(--dm-text-primary) !important;
+  }
+
+  // Table headers (redirects etc.)
+  .yst-table-header {
+    background-color: var(--dm-bg-base) !important;
+    color: var(--dm-text-primary) !important;
+  }
+
+  .yst-root table {
+    color: var(--dm-text-primary);
+
+    th {
+      color: var(--dm-text-primary) !important;
+    }
+
+    td {
+      color: var(--dm-text-primary);
+      border-color: var(--dm-border);
+    }
+  }
+
+  // Old Yoast UI: yoast-button--secondary (Tools page etc.)
+  .yoast-button--secondary {
+    background-color: var(--dm-bg-base) !important;
+    border-color: var(--dm-border) !important;
+    color: var(--dm-text-primary) !important;
+  }
+
+  // Old Yoast sidebar product card
+  .yoast-sidebar__product {
+    background-color: var(--dm-bg-surface) !important;
+    border-color: var(--dm-border) !important;
+    color: var(--dm-text-primary) !important;
+  }
+
+  // Styled-components (Workouts, Tools, DraftJS editors)
+  .yoast-container,
+  [class*="sc-"] {
+    color: var(--dm-text-primary);
+  }
+
+  // Yoast replacevar editors (DraftJS)
+  .yst-replacevar__editor,
+  .yst-replacevar__editor [class*="sc-"]:not(.yst-replacevar__mention),
+  .yst-replacevar__editor .DraftEditor-root,
+  .yst-replacevar__editor .DraftEditor-editorContainer,
+  .yst-replacevar__editor .public-DraftEditor-content {
+    background-color: var(--dm-bg-input) !important;
+    color: var(--dm-text-primary) !important;
+  }
+
+  .yst-replacevar__label,
+  .yst-replacevar__label[class*="sc-"] {
+    color: var(--dm-text-primary) !important;
+  }
+
+  .yst-replacevar__editor .yst-replacevar__mention,
+  .yst-replacevar__mention.m6zwb4v,
+  span.yst-replacevar__mention {
+    background-color: var(--dm-bg-hover) !important;
+    color: var(--dm-text-primary) !important;
+    border-radius: 3px;
+    padding: 1px 4px;
+  }
+
+  // Redirects page table wrapper
+  .yst-root .yst-table {
+    background-color: var(--dm-bg-surface) !important;
+  }
+
+  // Tools page indexing action info box (styled-component)
+  #yoast-seo-indexing-action [class*="sc-"] {
+    background-color: var(--dm-accent-muted) !important;
+    color: var(--dm-text-primary) !important;
+  }
+
+  // Yoast content wrapper (tools page, old UI)
+  .wpseo_content_cell {
+    color: var(--dm-text-primary);
+  }
+
+  // Premium sidebar upsell text
+  .yoast_premium_upsell,
+  .yoast_premium_upsell *,
+  .yoast-guarantees-list,
+  .yoast-guarantees-list * {
+    color: var(--dm-text-primary) !important;
+  }
+}

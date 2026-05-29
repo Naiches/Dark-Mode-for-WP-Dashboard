@@ -1,0 +1,437 @@
+// ==========================================================================
+// Site Editor (Full Site Editing) — Main Frame
+// Scoped to body.wp-admin.dark-mode
+//
+// Targets the Site Editor chrome: layout container, navigation sidebar,
+// canvas frame, template/part lists, style book, and global styles sidebar.
+// ==========================================================================
+
+body.wp-admin.dark-mode {
+
+    // ======================================================================
+    // Site Editor Layout Container
+    // ======================================================================
+
+    .edit-site,
+    .edit-site-layout {
+        background-color: var(--dm-bg-base);
+        color: var(--dm-text-primary);
+    }
+
+    .edit-site-layout__canvas-container {
+        background-color: var(--dm-bg-base);
+    }
+
+    // ======================================================================
+    // Navigation Sidebar
+    // ======================================================================
+
+    .edit-site-layout__sidebar,
+    .edit-site-sidebar-navigation-screen {
+        background-color: var(--dm-bg-surface);
+        color: var(--dm-text-primary);
+        border-right-color: var(--dm-border);
+    }
+
+    // Navigation sidebar region
+    .edit-site-layout__sidebar-region {
+        background-color: var(--dm-bg-surface);
+    }
+
+    // Navigation screen header
+    .edit-site-sidebar-navigation-screen__title {
+        color: var(--dm-text-primary);
+    }
+
+    .edit-site-sidebar-navigation-screen__description {
+        color: var(--dm-text-secondary);
+    }
+
+    // Navigation items
+    .edit-site-sidebar-navigation-item,
+    .edit-site-sidebar-navigation-screen__content .components-button {
+        color: var(--dm-text-primary);
+
+        &:hover {
+            background-color: var(--dm-bg-hover);
+            color: var(--dm-text-primary);
+        }
+
+        &:focus {
+            box-shadow: 0 0 0 2px var(--dm-accent);
+        }
+
+        &.is-active,
+        &[aria-current="true"] {
+            background-color: var(--dm-accent-muted);
+            color: var(--dm-text-primary);
+        }
+
+        svg {
+            color: var(--dm-text-secondary);
+        }
+    }
+
+    // Navigation back button
+    .edit-site-sidebar-navigation-screen__back,
+    .edit-site-layout__sidebar .components-button.has-icon {
+        color: var(--dm-text-secondary);
+
+        &:hover {
+            color: var(--dm-text-primary);
+        }
+    }
+
+    // Sidebar navigation panel content
+    .edit-site-sidebar-navigation-screen__content {
+        color: var(--dm-text-primary);
+
+        .components-item-group {
+            .components-item {
+                color: var(--dm-text-primary);
+                border-bottom-color: var(--dm-border-subtle);
+
+                &:hover {
+                    background-color: var(--dm-bg-hover);
+                }
+            }
+        }
+    }
+
+    // ======================================================================
+    // Canvas Frame (the visual editor area in the site editor)
+    // ======================================================================
+
+    .edit-site-visual-editor {
+        background-color: var(--dm-bg-base);
+
+        // The iframe wrapper
+        .edit-site-visual-editor__editor-canvas {
+            background-color: var(--dm-bg-base);
+        }
+    }
+
+    // Canvas loading indicator / skeleton
+    .edit-site-editor__loading-progress {
+        background-color: var(--dm-accent);
+    }
+
+    // Site hub (top-left WP icon / site name area)
+    .edit-site-layout__hub,
+    .edit-site-site-hub {
+        background-color: var(--dm-bg-surface);
+        color: var(--dm-text-primary);
+        border-bottom-color: var(--dm-border);
+
+        .edit-site-site-hub__title {
+            color: var(--dm-text-primary);
+        }
+
+        .components-button {
+            color: var(--dm-text-primary);
+
+            &:hover {
+                background-color: var(--dm-bg-hover);
+            }
+        }
+    }
+
+    // ======================================================================
+    // Template / Template Part List Views
+    // ======================================================================
+
+    .edit-site-list-table,
+    .edit-site-list {
+        background-color: var(--dm-bg-base);
+        color: var(--dm-text-primary);
+
+        table {
+            background-color: var(--dm-bg-base);
+            border-color: var(--dm-border);
+
+            thead {
+                th {
+                    background-color: var(--dm-bg-surface);
+                    color: var(--dm-text-secondary);
+                    border-bottom-color: var(--dm-border);
+                }
+            }
+
+            tbody {
+                tr {
+                    background-color: var(--dm-bg-base);
+                    border-bottom-color: var(--dm-border);
+
+                    &:hover {
+                        background-color: var(--dm-bg-hover);
+                    }
+
+                    td {
+                        color: var(--dm-text-primary);
+                    }
+                }
+            }
+        }
+
+        // Page template list
+        .edit-site-list-added-by {
+            color: var(--dm-text-secondary);
+        }
+    }
+
+    // Dataviews (WP 6.5+ data list component)
+    .dataviews-view-table {
+        background-color: var(--dm-bg-base);
+        color: var(--dm-text-primary);
+
+        thead th {
+            background-color: var(--dm-bg-surface);
+            color: var(--dm-text-secondary);
+            border-bottom-color: var(--dm-border);
+        }
+
+        tbody tr {
+            border-bottom-color: var(--dm-border);
+
+            &:hover {
+                background-color: var(--dm-bg-hover);
+            }
+
+            td {
+                color: var(--dm-text-primary);
+            }
+        }
+    }
+
+    .dataviews-view-grid {
+        .dataviews-view-grid__card {
+            background-color: var(--dm-bg-surface);
+            border-color: var(--dm-border);
+            color: var(--dm-text-primary);
+
+            &:hover {
+                border-color: var(--dm-accent);
+            }
+        }
+    }
+
+    .dataviews-filters__view-actions {
+        .components-button {
+            color: var(--dm-text-primary);
+
+            &:hover {
+                background-color: var(--dm-bg-hover);
+            }
+        }
+    }
+
+    .dataviews-search {
+        .components-search-control__input {
+            background-color: var(--dm-bg-input);
+            border-color: var(--dm-border);
+            color: var(--dm-text-primary);
+
+            &::placeholder {
+                color: var(--dm-text-tertiary);
+            }
+
+            &:focus {
+                border-color: var(--dm-accent);
+            }
+        }
+    }
+
+    // ======================================================================
+    // Style Book
+    // ======================================================================
+
+    .edit-site-style-book {
+        background-color: var(--dm-bg-base);
+        color: var(--dm-text-primary);
+
+        .edit-site-style-book__tabs {
+            background-color: var(--dm-bg-surface);
+            border-bottom-color: var(--dm-border);
+
+            .components-tab-panel__tabs {
+                button {
+                    color: var(--dm-text-secondary);
+
+                    &.is-active,
+                    &[aria-selected="true"] {
+                        color: var(--dm-text-primary);
+                        border-bottom-color: var(--dm-accent);
+                    }
+                }
+            }
+        }
+
+        // Style book example panels
+        .edit-site-style-book__example {
+            background-color: var(--dm-bg-surface);
+            border-color: var(--dm-border);
+
+            &:hover {
+                border-color: var(--dm-accent);
+            }
+        }
+
+        .edit-site-style-book__subcategory-title {
+            color: var(--dm-text-secondary);
+        }
+    }
+
+    // ======================================================================
+    // Global Styles Sidebar
+    // ======================================================================
+
+    .edit-site-global-styles-sidebar,
+    .edit-site-global-styles {
+        background-color: var(--dm-bg-surface);
+        color: var(--dm-text-primary);
+
+        // Panels
+        .components-panel {
+            background-color: var(--dm-bg-surface);
+            border-color: var(--dm-border);
+
+            .components-panel__body {
+                border-bottom-color: var(--dm-border);
+
+                .components-panel__body-title .components-button {
+                    color: var(--dm-text-primary);
+
+                    &:hover {
+                        background-color: var(--dm-bg-hover);
+                    }
+
+                    svg {
+                        color: var(--dm-text-secondary);
+                    }
+                }
+            }
+        }
+
+        // Navigation items within global styles
+        .edit-site-global-styles-sidebar__navigator-screen {
+            color: var(--dm-text-primary);
+        }
+
+        .components-item-group {
+            .components-item {
+                color: var(--dm-text-primary);
+                border-bottom-color: var(--dm-border-subtle);
+
+                &:hover {
+                    background-color: var(--dm-bg-hover);
+                }
+
+                svg {
+                    color: var(--dm-text-secondary);
+                }
+            }
+        }
+
+        // Color palette sections
+        .edit-site-global-styles__color-indicator-wrapper {
+            color: var(--dm-text-primary);
+        }
+
+        // Typography sections
+        .edit-site-typography-panel {
+            color: var(--dm-text-primary);
+        }
+
+        // Variation previews (style variations)
+        .edit-site-global-styles-variation-container {
+            .edit-site-global-styles-variation__item {
+                border-color: var(--dm-border);
+
+                &:hover {
+                    border-color: var(--dm-accent);
+                }
+
+                &.is-active {
+                    border-color: var(--dm-accent);
+                    box-shadow: 0 0 0 1px var(--dm-accent);
+                }
+            }
+        }
+    }
+
+    // ======================================================================
+    // Site Editor Header Bar
+    // ======================================================================
+
+    .edit-site-header-edit-mode,
+    .edit-site-layout__header {
+        background-color: var(--dm-bg-surface);
+        color: var(--dm-text-primary);
+        border-bottom-color: var(--dm-border);
+
+        .components-button {
+            color: var(--dm-text-primary);
+
+            &:hover {
+                background-color: var(--dm-bg-hover);
+            }
+        }
+
+        // Document actions (centered title area)
+        .edit-site-document-actions {
+            color: var(--dm-text-primary);
+
+            .edit-site-document-actions__title {
+                color: var(--dm-text-primary);
+            }
+
+            .edit-site-document-actions__secondary {
+                color: var(--dm-text-secondary);
+            }
+        }
+    }
+
+    // ======================================================================
+    // Editor canvas resize handle (between sidebar and canvas)
+    // ======================================================================
+
+    .edit-site-resizable-frame__handle {
+        background-color: var(--dm-border);
+
+        &:hover {
+            background-color: var(--dm-accent);
+        }
+    }
+
+    // ======================================================================
+    // Page panels (when editing a specific page in site editor)
+    // ======================================================================
+
+    .edit-site-page-panels {
+        background-color: var(--dm-bg-surface);
+        color: var(--dm-text-primary);
+
+        .components-panel {
+            border-color: var(--dm-border);
+        }
+    }
+
+    // ======================================================================
+    // Editor skeleton overrides (for site editor specifically)
+    // The interface skeleton may have different nesting in site editor.
+    // ======================================================================
+
+    .edit-site .interface-interface-skeleton__content {
+        background-color: var(--dm-bg-base);
+    }
+
+    .edit-site .interface-interface-skeleton__sidebar {
+        background-color: var(--dm-bg-surface);
+        border-left-color: var(--dm-border);
+    }
+
+    .edit-site .interface-interface-skeleton__secondary-sidebar {
+        background-color: var(--dm-bg-surface);
+        border-right-color: var(--dm-border);
+    }
+}

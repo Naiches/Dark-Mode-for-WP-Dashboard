@@ -1,0 +1,44 @@
+// ==========================================================================
+// Editor Canvas — Separate Entry Point
+//
+// Compiles to assets/css/dark-mode-editor.css
+// Loaded inside the block editor iframe via enqueue_block_editor_assets.
+//
+// Scoped to body.dark-mode so the toggle can disable it by removing
+// the class from the iframe body.
+// ==========================================================================
+
+// --------------------------------------------------------------------------
+// Token Declarations — scoped to body.dark-mode
+// --------------------------------------------------------------------------
+
+body.dark-mode {
+    color-scheme: dark;
+    --dm-bg-base:        #1a1e26;
+    --dm-bg-surface:     #252a34;
+    --dm-bg-elevated:    #252a34;
+    --dm-bg-input:       #1e232c;
+    --dm-bg-hover:       #3d4555;
+    --dm-bg-active:      #4a5366;
+    --dm-text-primary:   #eceff4;
+    --dm-text-secondary: #a0aab6;
+    --dm-text-tertiary:  #6b7685;
+    --dm-border:         #3b4252;
+    --dm-border-subtle:  #2e3440;
+    --dm-accent:         #6b9cff;
+    --dm-accent-hover:   #8db4ff;
+    --dm-accent-muted:   #253a66;
+    --dm-success:        #4ade80;
+    --dm-warning:        #fbbf24;
+    --dm-error:          #f87171;
+    --dm-info:           #60a5fa;
+    --dm-shadow:         0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+// --------------------------------------------------------------------------
+// Import Canvas Rules — scoped to body.dark-mode
+// --------------------------------------------------------------------------
+
+body.dark-mode {
+    @import 'editor/editor-canvas';
+}

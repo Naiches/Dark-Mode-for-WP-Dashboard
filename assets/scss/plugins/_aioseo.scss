@@ -1,0 +1,851 @@
+// All in One SEO - Dark Mode overrides
+// Covers: settings pages, dashboard, metabox, editor sidebar, social previews,
+//         notifications, Google preview, Quill editor, Element UI components
+
+body.wp-admin.dark-mode {
+
+  // ======================================================================
+  // Global text color reset — catch all AIOSEO dark-blue text
+  // ======================================================================
+
+  .aioseo-app {
+    color: var(--dm-text-primary) !important;
+
+    .header-text,
+    .title,
+    .name,
+    .tab-label,
+    .aioseo-description {
+      color: var(--dm-text-primary) !important;
+    }
+
+    .description,
+    .aioseo-section-description,
+    .aioseo-settings-row,
+    .settings-name .name {
+      color: var(--dm-text-secondary) !important;
+    }
+
+    // Robots editor table
+    .robots-editor-table,
+    .robots-editor-table__header,
+    .robots-editor-table__body,
+    .robots-editor-table__footer,
+    .robots-editor-table__row,
+    .robots-editor-table__column {
+      background-color: var(--dm-bg-surface) !important;
+      border-color: var(--dm-border) !important;
+      color: var(--dm-text-primary) !important;
+    }
+
+    .robots-editor-table__row--stripe {
+      background-color: var(--dm-bg-base) !important;
+    }
+
+    // AIOSEO inputs (Vue component wrappers)
+    .aioseo-input input,
+    .aioseo-input-container input {
+      background-color: var(--dm-bg-input) !important;
+      border-color: var(--dm-border) !important;
+      color: var(--dm-text-primary) !important;
+    }
+
+    // Multiselect (Vue-multiselect)
+    .multiselect__tags,
+    .multiselect__single,
+    .multiselect__input {
+      background-color: var(--dm-bg-input) !important;
+      border-color: var(--dm-border) !important;
+      color: var(--dm-text-primary) !important;
+    }
+
+    .multiselect__content-wrapper {
+      background-color: var(--dm-bg-elevated) !important;
+      border-color: var(--dm-border) !important;
+    }
+
+    // Quill editor (robots preview, etc.)
+    .aioseo-editor .ql-toolbar,
+    .aioseo-editor .ql-container {
+      background-color: var(--dm-bg-input) !important;
+      border-color: var(--dm-border) !important;
+      color: var(--dm-text-primary) !important;
+    }
+
+    .aioseo-line-numbers {
+      background-color: var(--dm-bg-base) !important;
+      color: var(--dm-text-tertiary) !important;
+      border-color: var(--dm-border) !important;
+    }
+
+    // Radio toggle labels
+    .aioseo-radio-toggle label {
+      background-color: var(--dm-bg-base) !important;
+      border-color: var(--dm-border) !important;
+      color: var(--dm-text-primary) !important;
+
+      &.active,
+      &.dark {
+        background-color: var(--dm-accent-muted) !important;
+        border-color: var(--dm-accent-muted) !important;
+        color: var(--dm-text-primary) !important;
+      }
+    }
+
+    // Disabled / black buttons
+    .aioseo-button.black,
+    .aioseo-button[disabled],
+    .aioseo-button.black[disabled] {
+      background-color: var(--dm-bg-surface) !important;
+      border-color: var(--dm-border) !important;
+      color: var(--dm-text-secondary) !important;
+    }
+
+    // System status table (Tools page)
+    .system-status-table {
+      background-color: var(--dm-bg-surface) !important;
+
+      .aioseo-table-row {
+        border-color: var(--dm-border) !important;
+        color: var(--dm-text-primary) !important;
+
+        &.even {
+          background-color: var(--dm-bg-base) !important;
+        }
+      }
+
+      .aioseo-table-column {
+        color: var(--dm-text-primary) !important;
+      }
+
+      .system-status-header {
+        color: var(--dm-text-secondary) !important;
+      }
+    }
+
+    .settings-group {
+      border-color: var(--dm-border) !important;
+
+      .settings-name .name {
+        color: var(--dm-text-primary) !important;
+      }
+    }
+
+    // Blue buttons
+    .aioseo-button.blue {
+      background-color: var(--dm-accent-muted) !important;
+      border-color: var(--dm-accent-muted) !important;
+      color: var(--dm-text-primary) !important;
+
+      &:hover {
+        background-color: var(--dm-accent) !important;
+        border-color: var(--dm-accent) !important;
+      }
+    }
+
+    // Unwanted bots / checkbox section
+    .unwanted-bots-wrapper,
+    .unwanted-bots-settings {
+      background-color: var(--dm-bg-surface) !important;
+      color: var(--dm-text-primary) !important;
+    }
+
+    // About Us page — plugin cards, tabs, welcome section
+    .aioseo-about-us,
+    .aioseo-about-us-welcome,
+    .welcome-intro,
+    .welcome-image figcaption {
+      color: var(--dm-text-primary) !important;
+    }
+
+    .plugin,
+    .plugin .plugin-main,
+    .plugin .plugin-footer,
+    .aioseo-about-us-plugins .plugin .plugin-main,
+    .aioseo-about-us-welcome {
+      background-color: var(--dm-bg-surface) !important;
+      border-color: var(--dm-border) !important;
+      box-shadow: none !important;
+      color: var(--dm-text-primary) !important;
+
+      .main-name {
+        color: var(--dm-text-primary) !important;
+      }
+    }
+
+    .plugin .plugin-footer,
+    .aioseo-about-us-plugins .plugin .plugin-footer {
+      background-color: var(--dm-bg-base) !important;
+      border-color: var(--dm-border) !important;
+      box-shadow: none !important;
+      color: var(--dm-text-secondary) !important;
+
+      .footer-status-label,
+      .footer-status {
+        color: var(--dm-text-secondary) !important;
+      }
+    }
+
+    // Var-tabs (About Us page tabs)
+    .var-tabs {
+      background-color: var(--dm-bg-surface) !important;
+      border-color: var(--dm-border) !important;
+    }
+
+    .var-tab {
+      color: var(--dm-text-secondary) !important;
+
+      &.var-tab--active {
+        color: var(--dm-text-primary) !important;
+      }
+    }
+
+    .var-tabs__indicator-inner {
+      background-color: var(--dm-accent-muted) !important;
+    }
+
+    // Getting Started documentation / videos section
+    .aioseo-getting-started-documentation,
+    .aioseo-getting-started-videos {
+      background: var(--dm-bg-surface) !important;
+      border-color: var(--dm-border) !important;
+      box-shadow: none !important;
+      color: var(--dm-text-primary) !important;
+
+      .header-title {
+        color: var(--dm-text-primary) !important;
+      }
+
+      .doc {
+        color: var(--dm-text-primary) !important;
+      }
+    }
+
+    // CTA / upsell boxes
+    .aioseo-cta,
+    .aioseo-cta-background,
+    .aioseo-cta-background .header-text,
+    .aioseo-cta-background .description,
+    .aioseo-cta-background .feature-list {
+      color: var(--dm-text-primary) !important;
+    }
+
+    .aioseo-cta-background .learn-more {
+      color: var(--dm-accent) !important;
+    }
+
+    // Lite vs Pro comparison grid
+    .aioseo-lite-vs-pro,
+    .aioseo-lite-vs-pro-header,
+    .aioseo-lite-vs-pro-grid,
+    .aioseo-lite-vs-pro-cta {
+      background-color: var(--dm-bg-surface) !important;
+      color: var(--dm-text-primary) !important;
+
+      .header-title,
+      .header-text,
+      .header-lite,
+      .header-pro,
+      .feature,
+      .feature-title,
+      .cta-title,
+      .cta-text {
+        color: var(--dm-text-primary) !important;
+      }
+
+      hr {
+        border-color: var(--dm-border) !important;
+        background-color: var(--dm-border) !important;
+      }
+    }
+
+    a:not(.aioseo-button) {
+      color: var(--dm-accent) !important;
+
+      &:hover {
+        color: var(--dm-accent-hover) !important;
+      }
+    }
+
+    // Labels and form text
+    label,
+    .label,
+    legend {
+      color: var(--dm-text-primary) !important;
+    }
+  }
+
+  // ======================================================================
+  // Page-level backgrounds — base depth
+  // ======================================================================
+
+  .aioseo-app,
+  #aioseo-settings {
+    background-color: var(--dm-bg-base) !important;
+    color: var(--dm-text-primary) !important;
+  }
+
+  .aioseo-main {
+    background-color: var(--dm-bg-base) !important;
+  }
+
+  // ======================================================================
+  // Header — base depth (page-level chrome)
+  // ======================================================================
+
+  .aioseo-header {
+    background-color: var(--dm-bg-base) !important;
+    border-color: var(--dm-border) !important;
+    color: var(--dm-text-primary) !important;
+
+    .header-actions .round {
+      background-color: var(--dm-bg-surface) !important;
+      color: var(--dm-text-primary) !important;
+    }
+  }
+
+  // ======================================================================
+  // Cards & panels — surface depth
+  // ======================================================================
+
+  .aioseo-card {
+    background-color: var(--dm-bg-surface) !important;
+    border-color: var(--dm-border-subtle) !important;
+    color: var(--dm-text-primary) !important;
+
+    .title {
+      color: var(--dm-text-primary) !important;
+    }
+
+    .license-cta-box {
+      background-color: var(--dm-bg-base) !important;
+      border-color: var(--dm-border) !important;
+      color: var(--dm-text-primary) !important;
+    }
+  }
+
+  .aioseo-feature-card {
+    background-color: var(--dm-bg-surface) !important;
+    border-color: var(--dm-border-subtle) !important;
+    color: var(--dm-text-primary) !important;
+
+    .feature-card-description {
+      color: var(--dm-text-secondary) !important;
+    }
+  }
+
+  .aioseo-container {
+    background-color: var(--dm-bg-base) !important;
+    color: var(--dm-text-primary) !important;
+  }
+
+  .aioseo-quicklinks-cards {
+    background-color: var(--dm-bg-surface) !important;
+    border-color: var(--dm-border-subtle) !important;
+    color: var(--dm-text-primary) !important;
+  }
+
+  // CTA blocks
+  .aioseo-cta .aioseo-cta-background {
+    background-color: var(--dm-bg-base) !important;
+    border-color: var(--dm-border) !important;
+    color: var(--dm-text-primary) !important;
+  }
+
+  // Upgrade bar
+  .aioseo-upgrade-bar {
+    background-color: var(--dm-bg-base) !important;
+    border-color: var(--dm-border) !important;
+    color: var(--dm-text-primary) !important;
+  }
+
+  // ======================================================================
+  // Tabs
+  // ======================================================================
+
+  .aioseo-tabs {
+    background-color: var(--dm-bg-base) !important;
+    border-color: var(--dm-border) !important;
+    color: var(--dm-text-primary) !important;
+
+    .tab-label {
+      color: var(--dm-text-primary) !important;
+    }
+  }
+
+  .aioseo-tab-content {
+    background-color: var(--dm-bg-base) !important;
+    border-color: var(--dm-border) !important;
+    color: var(--dm-text-primary) !important;
+  }
+
+  // ======================================================================
+  // Metabox (post editor sidebar / below editor)
+  // ======================================================================
+
+  .aioseo-post-settings {
+    background-color: var(--dm-bg-base) !important;
+    border-color: var(--dm-border) !important;
+    color: var(--dm-text-primary) !important;
+
+    .aioseo-tabs {
+      background-color: var(--dm-bg-surface) !important;
+      border-color: var(--dm-border) !important;
+    }
+
+    .aioseo-tab-content {
+      background-color: var(--dm-bg-surface) !important;
+      border-color: var(--dm-border) !important;
+      color: var(--dm-text-primary) !important;
+    }
+  }
+
+  // ======================================================================
+  // Help sidebar
+  // ======================================================================
+
+  .aioseo-help,
+  .aioseo-help-header {
+    background-color: var(--dm-bg-base) !important;
+    border-color: var(--dm-border) !important;
+    color: var(--dm-text-primary) !important;
+  }
+
+  .help-content {
+    background-color: var(--dm-bg-surface) !important;
+    color: var(--dm-text-primary) !important;
+  }
+
+  .aioseo-help-docs-support {
+    color: var(--dm-text-primary) !important;
+  }
+
+  // ======================================================================
+  // Notifications
+  // ======================================================================
+
+  .aioseo-notifications {
+    background-color: var(--dm-bg-surface) !important;
+    color: var(--dm-text-primary) !important;
+
+    .notification-menu {
+      background-color: var(--dm-bg-surface) !important;
+      color: var(--dm-text-primary) !important;
+
+      .title {
+        color: var(--dm-text-primary) !important;
+      }
+    }
+  }
+
+  // ======================================================================
+  // Google Search Preview
+  // ======================================================================
+
+  .aioseo-google-search-preview__main {
+    background-color: var(--dm-bg-base) !important;
+    border-color: var(--dm-border) !important;
+    color: var(--dm-text-primary) !important;
+  }
+
+  .favicon-wrapper {
+    background-color: var(--dm-bg-base) !important;
+  }
+
+  .hostname {
+    color: var(--dm-text-secondary) !important;
+  }
+
+  // ======================================================================
+  // Flyout menu
+  // ======================================================================
+
+  .aioseo-flyout-menu-label {
+    background-color: var(--dm-bg-surface) !important;
+    color: var(--dm-text-primary) !important;
+  }
+
+  // ======================================================================
+  // Popovers / tooltips
+  // ======================================================================
+
+  .popper {
+    background-color: var(--dm-bg-base) !important;
+    border-color: var(--dm-border) !important;
+    color: var(--dm-text-primary) !important;
+  }
+
+  // ======================================================================
+  // Template tags & emoji picker
+  // ======================================================================
+
+  .aioseo-add-template-tag {
+    background-color: var(--dm-bg-base) !important;
+    border-color: var(--dm-border) !important;
+    color: var(--dm-text-primary) !important;
+  }
+
+  .aioseo-show-emoji-button {
+    background-color: var(--dm-bg-base) !important;
+    border-color: var(--dm-border) !important;
+    color: var(--dm-text-primary) !important;
+  }
+
+  // ======================================================================
+  // Quill rich text editor
+  // ======================================================================
+
+  .ql-editor {
+    background-color: var(--dm-bg-input) !important;
+    color: var(--dm-text-primary) !important;
+  }
+
+  .ql-tooltip {
+    background-color: var(--dm-bg-base) !important;
+    border-color: var(--dm-border) !important;
+    color: var(--dm-text-primary) !important;
+
+    input[type="text"] {
+      background-color: var(--dm-bg-input) !important;
+      border-color: var(--dm-border) !important;
+      color: var(--dm-text-primary) !important;
+    }
+  }
+
+  .aioseo-editor {
+    .ql-editor .mention .aioseo-tag {
+      background-color: var(--dm-bg-input) !important;
+      border-color: var(--dm-border) !important;
+      color: var(--dm-text-primary) !important;
+      font-weight: 300;
+
+      .tag-toggle {
+        background-color: var(--dm-bg-input) !important;
+        border-color: var(--dm-border) !important;
+        color: var(--dm-text-primary) !important;
+      }
+    }
+
+    .ql-mention-list-container {
+      background-color: var(--dm-bg-surface) !important;
+      border-color: var(--dm-border) !important;
+      color: var(--dm-text-primary) !important;
+
+      .ql-mention-list li {
+        &:hover,
+        &.selected {
+          background-color: var(--dm-bg-hover) !important;
+          color: var(--dm-text-primary) !important;
+        }
+      }
+    }
+  }
+
+  // ======================================================================
+  // Phone input dropdown (vue-tel-input)
+  // ======================================================================
+
+  .vti__dropdown {
+    background-color: var(--dm-bg-surface) !important;
+    color: var(--dm-text-primary) !important;
+  }
+
+  .vti__country-code {
+    color: var(--dm-text-primary) !important;
+  }
+
+  // ======================================================================
+  // Element UI inputs & datepicker
+  // ======================================================================
+
+  .aioseo-app {
+    .el-input__wrapper {
+      background-color: var(--dm-bg-input) !important;
+      border-color: var(--dm-border) !important;
+      box-shadow: none !important;
+
+      input {
+        color: var(--dm-text-primary) !important;
+      }
+    }
+
+    .el-input__inner {
+      color: var(--dm-text-primary) !important;
+      background-color: var(--dm-bg-input) !important;
+    }
+
+    .el-textarea__inner {
+      background-color: var(--dm-bg-input) !important;
+      border-color: var(--dm-border) !important;
+      color: var(--dm-text-primary) !important;
+    }
+
+    .el-select-dropdown {
+      background-color: var(--dm-bg-surface) !important;
+      border-color: var(--dm-border) !important;
+
+      .el-select-dropdown__item {
+        color: var(--dm-text-primary) !important;
+
+        &:hover,
+        &.selected {
+          background-color: var(--dm-bg-hover) !important;
+        }
+      }
+    }
+  }
+
+  .aioseo-datepicker-picker {
+    background-color: var(--dm-bg-base) !important;
+    border-color: var(--dm-border) !important;
+    color: var(--dm-text-primary) !important;
+  }
+
+  // ======================================================================
+  // Form inputs (AIOSEO-specific selects & multiselects)
+  // ======================================================================
+
+  .aioseo-app {
+    .aioseo-select {
+      .multiselect__tags,
+      .multiselect__input,
+      .multiselect__single {
+        background-color: var(--dm-bg-input) !important;
+        border-color: var(--dm-border) !important;
+        color: var(--dm-text-primary) !important;
+      }
+
+      .multiselect__content-wrapper {
+        background-color: var(--dm-bg-surface) !important;
+        border-color: var(--dm-border) !important;
+      }
+
+      .multiselect__option--highlight {
+        background-color: var(--dm-bg-hover) !important;
+      }
+    }
+
+    input[type="text"],
+    input[type="url"],
+    input[type="number"],
+    input[type="email"],
+    input[type="password"],
+    textarea,
+    select {
+      background-color: var(--dm-bg-input) !important;
+      border-color: var(--dm-border) !important;
+      color: var(--dm-text-primary) !important;
+    }
+  }
+
+  // ======================================================================
+  // Buttons
+  // ======================================================================
+
+  .aioseo-app {
+    .aioseo-button.green {
+      color: #fff;
+    }
+
+    .aioseo-button.gray {
+      background-color: var(--dm-bg-hover) !important;
+      border-color: var(--dm-border) !important;
+      color: var(--dm-text-primary) !important;
+
+      &:hover {
+        background-color: var(--dm-bg-active) !important;
+      }
+    }
+
+    .aioseo-button.default {
+      background-color: var(--dm-bg-surface) !important;
+      border-color: var(--dm-border) !important;
+      color: var(--dm-text-primary) !important;
+
+      &:hover {
+        background-color: var(--dm-bg-hover) !important;
+      }
+    }
+  }
+
+  // ======================================================================
+  // Toggles & radios
+  // ======================================================================
+
+  .aioseo-box-toggle {
+    label {
+      background-color: var(--dm-bg-surface) !important;
+      border-color: var(--dm-border) !important;
+      color: var(--dm-text-primary) !important;
+    }
+
+    input:checked + label {
+      background-color: var(--dm-accent) !important;
+      border-color: var(--dm-accent) !important;
+      color: #fff;
+    }
+  }
+
+  .aioseo-radio-toggle label {
+    background-color: var(--dm-bg-base) !important;
+    border-color: var(--dm-border) !important;
+    color: var(--dm-text-primary) !important;
+
+    &.active,
+    &.default {
+      background-color: var(--dm-accent) !important;
+      border-color: var(--dm-accent) !important;
+      color: #fff;
+    }
+  }
+
+  .aioseo-toggle .toggle-content {
+    .toggle-switch {
+      background-color: var(--dm-bg-hover) !important;
+      border-color: var(--dm-border) !important;
+    }
+
+    input:checked + .toggle-switch {
+      background-color: var(--dm-accent) !important;
+      border-color: var(--dm-accent) !important;
+    }
+  }
+
+  // ======================================================================
+  // Checkbox
+  // ======================================================================
+
+  .aioseo-checkbox .form-checkbox span {
+    background-color: var(--dm-bg-input) !important;
+    border-color: var(--dm-border) !important;
+    color: var(--dm-text-primary) !important;
+  }
+
+  // ======================================================================
+  // Separators, spacers, bullets
+  // ======================================================================
+
+  .aioseo-separators .separator {
+    background-color: var(--dm-bg-base) !important;
+    border-color: var(--dm-border) !important;
+    color: var(--dm-text-primary) !important;
+  }
+
+  .aioseo-app .spacer {
+    background-color: var(--dm-border);
+  }
+
+  .aioseo-app .legend-bullet {
+    // Preserve the colored bullets but darken surrounding area
+    background-color: var(--dm-bg-hover) !important;
+  }
+
+  // ======================================================================
+  // Dashboard specifics
+  // ======================================================================
+
+  .aioseo-dashboard {
+    .dashboard-support .aioseo-settings-row a {
+      color: var(--dm-text-primary) !important;
+    }
+
+    .aioseo-quicklinks-title {
+      color: var(--dm-text-primary) !important;
+    }
+  }
+
+  // ======================================================================
+  // Donut charts
+  // ======================================================================
+
+  .aioseo-donut-chart .total-amount-wrapper .total {
+    color: var(--dm-text-primary) !important;
+  }
+
+  .aioseo-donut-chart-with-legend .chart-right .legend span {
+    color: var(--dm-text-primary) !important;
+  }
+
+  // ======================================================================
+  // Score CTA & setup wizard
+  // ======================================================================
+
+  .aioseo-seo-site-score .aioseo-seo-site-score-cta {
+    background-color: var(--dm-bg-base) !important;
+    border-color: var(--dm-border) !important;
+    color: var(--dm-text-primary) !important;
+  }
+
+  .aioseo-seo-setup .progress {
+    background-color: var(--dm-bg-base) !important;
+    border-color: var(--dm-border) !important;
+    color: var(--dm-text-primary) !important;
+  }
+
+  // ======================================================================
+  // Social previews (Facebook, Twitter)
+  // ======================================================================
+
+  .aioseo-facebook-preview {
+    background-color: var(--dm-bg-base) !important;
+    border-color: var(--dm-border) !important;
+    color: var(--dm-text-primary) !important;
+
+    .facebook-post {
+      background-color: var(--dm-bg-base) !important;
+      border-color: var(--dm-border) !important;
+
+      .facebook-site-description {
+        background-color: var(--dm-bg-base) !important;
+        color: var(--dm-text-secondary) !important;
+      }
+    }
+  }
+
+  // ======================================================================
+  // Display info / copy boxes
+  // ======================================================================
+
+  .aioseo-display-info .copy-box,
+  .aioseo-display-info .extra-box {
+    background-color: var(--dm-bg-base) !important;
+    border-color: var(--dm-border) !important;
+    color: var(--dm-text-primary) !important;
+  }
+
+  // ======================================================================
+  // Search appearance
+  // ======================================================================
+
+  .aioseo-search-appearance-global .aioseo-settings-row.local-seo {
+    background-color: var(--dm-bg-base) !important;
+    border-color: var(--dm-border) !important;
+    color: var(--dm-text-primary) !important;
+  }
+
+  // ======================================================================
+  // Social profiles
+  // ======================================================================
+
+  .aioseo-social-profiles .same-username .use-same {
+    background-color: var(--dm-bg-base) !important;
+    border-color: var(--dm-border) !important;
+    color: var(--dm-text-primary) !important;
+  }
+
+  // ======================================================================
+  // Pro badge & alerts
+  // ======================================================================
+
+  .aioseo-pro-badge {
+    background-color: var(--dm-bg-hover) !important;
+    border-color: var(--dm-border) !important;
+    color: var(--dm-text-primary) !important;
+  }
+
+  .aioseo-alert {
+    background-color: var(--dm-bg-base) !important;
+    border-color: var(--dm-border) !important;
+    color: var(--dm-text-primary) !important;
+  }
+}

@@ -1,0 +1,824 @@
+// ==========================================================================
+// Block Editor — Main Frame (outside the iframe)
+// Scoped to body.wp-admin.dark-mode
+//
+// Targets the editor chrome: header, sidebar, inserter, popovers, modals,
+// and @wordpress/components primitives that need direct overrides beyond
+// what _wp-overrides.scss handles.
+// ==========================================================================
+
+body.wp-admin.dark-mode {
+
+    // ======================================================================
+    // Editor Header
+    // ======================================================================
+
+    .editor-header,
+    .edit-post-header,
+    .editor-header__settings,
+    .interface-interface-skeleton__header {
+        background-color: var(--dm-bg-surface);
+        color: var(--dm-text-primary);
+        border-bottom-color: var(--dm-border);
+
+        button,
+        .components-button {
+            color: var(--dm-text-primary);
+
+            &:hover {
+                color: var(--dm-text-primary);
+                background-color: var(--dm-bg-hover);
+            }
+
+            &:focus {
+                box-shadow: 0 0 0 2px var(--dm-accent);
+            }
+
+            svg {
+                fill: currentColor;
+            }
+        }
+
+        // Document title input
+        .editor-post-title__input,
+        .editor-document-bar__title {
+            color: var(--dm-text-primary);
+        }
+
+        // Document bar (breadcrumb-style bar showing post type / title)
+        .editor-document-bar {
+            background-color: var(--dm-bg-elevated);
+            border-color: var(--dm-border);
+            color: var(--dm-text-secondary);
+
+            &:hover {
+                background-color: var(--dm-bg-hover);
+            }
+        }
+    }
+
+    // ======================================================================
+    // Editor Layout / Skeleton
+    // ======================================================================
+
+    .interface-interface-skeleton,
+    .block-editor__container,
+    .edit-post-layout {
+        background-color: var(--dm-bg-base);
+    }
+
+    .interface-interface-skeleton__body {
+        background-color: var(--dm-bg-base);
+    }
+
+    .interface-interface-skeleton__content {
+        background-color: var(--dm-bg-surface);
+    }
+
+    // Visual editor area (the zone around the iframe)
+    .edit-post-visual-editor,
+    .editor-visual-editor {
+        background-color: var(--dm-bg-surface);
+
+        .edit-post-visual-editor__content-area,
+        .editor-visual-editor__post-title-wrapper {
+            background-color: var(--dm-bg-surface);
+        }
+
+        // The iframe element itself — dark bg prevents white flash during load
+        iframe,
+        .editor-canvas__iframe {
+            background-color: var(--dm-bg-surface);
+        }
+    }
+
+    // Desktop preview wrapper
+    .is-desktop-preview,
+    .is-tablet-preview,
+    .is-mobile-preview {
+        background-color: var(--dm-bg-base);
+    }
+
+    // ======================================================================
+    // Editor Footer
+    // ======================================================================
+
+    .interface-interface-skeleton__footer,
+    .edit-post-layout__footer {
+        background-color: var(--dm-bg-surface);
+        color: var(--dm-text-secondary);
+        border-top-color: var(--dm-border);
+
+        ul {
+            background-color: var(--dm-bg-surface);
+            color: var(--dm-text-secondary);
+            border-color: var(--dm-border);
+
+            li {
+                color: var(--dm-text-secondary);
+            }
+        }
+    }
+
+    // ======================================================================
+    // Editor Sidebar (Settings / Block Inspector)
+    // ======================================================================
+
+    .editor-sidebar,
+    .edit-post-sidebar,
+    .interface-complementary-area,
+    .interface-interface-skeleton__sidebar {
+        background-color: var(--dm-bg-elevated);
+        color: var(--dm-text-primary);
+        border-left-color: var(--dm-border);
+
+        // Sidebar header tabs
+        .edit-post-sidebar__panel-tabs,
+        .editor-sidebar__panel-tabs {
+            border-bottom-color: var(--dm-border);
+
+            .components-tab-panel__tabs {
+                background-color: var(--dm-bg-elevated);
+
+                button,
+                .components-button {
+                    color: var(--dm-text-secondary);
+                    background-color: transparent;
+
+                    &.is-active,
+                    &[aria-selected="true"] {
+                        color: var(--dm-text-primary);
+                        background-color: var(--dm-bg-hover);
+                        border-bottom-color: var(--dm-accent);
+                    }
+
+                    &:hover {
+                        color: var(--dm-text-primary);
+                        background-color: var(--dm-bg-hover);
+                    }
+                }
+            }
+        }
+
+        // Panel headers
+        .components-panel__header {
+            background-color: var(--dm-bg-elevated);
+            color: var(--dm-text-primary);
+            border-bottom-color: var(--dm-border);
+
+            button {
+                color: var(--dm-text-primary);
+            }
+        }
+
+        // Panel bodies and accordion toggles
+        .components-panel {
+            background-color: var(--dm-bg-elevated);
+            color: var(--dm-text-primary);
+            border-color: var(--dm-border);
+
+            .components-panel__body {
+                border-bottom-color: var(--dm-border);
+
+                .components-panel__body-title {
+                    .components-button {
+                        color: var(--dm-text-primary);
+
+                        &:hover {
+                            background-color: var(--dm-bg-hover);
+                        }
+
+                        svg {
+                            color: var(--dm-text-secondary);
+                        }
+                    }
+                }
+
+                // Form controls inside panels
+                select {
+                    background-color: var(--dm-bg-input);
+                    border-color: var(--dm-border);
+                    color: var(--dm-text-primary);
+                }
+
+                .components-input-control__container {
+                    background-color: var(--dm-bg-input);
+                    color: var(--dm-text-primary);
+                }
+            }
+
+            // No block selected message
+            .block-editor-block-inspector__no-blocks {
+                background-color: var(--dm-bg-elevated);
+                color: var(--dm-text-secondary);
+            }
+        }
+
+        // General button overrides in sidebar
+        button,
+        .components-button {
+            color: var(--dm-text-primary);
+
+            svg {
+                color: var(--dm-text-secondary);
+            }
+        }
+    }
+
+    // ======================================================================
+    // Inserter Panel (block inserter sidebar)
+    // ======================================================================
+
+    .edit-post-editor__inserter-panel,
+    .editor-inserter-sidebar,
+    .interface-interface-skeleton__secondary-sidebar {
+        background-color: var(--dm-bg-surface);
+        color: var(--dm-text-primary);
+        border-right-color: var(--dm-border);
+    }
+
+    .block-editor-inserter__panel-content {
+        background-color: var(--dm-bg-surface);
+    }
+
+    .block-editor-inserter__tabs {
+        .components-tab-panel__tabs {
+            background-color: var(--dm-bg-surface);
+            color: var(--dm-text-primary);
+
+            button {
+                color: var(--dm-text-secondary);
+
+                &.is-active,
+                &[aria-selected="true"] {
+                    color: var(--dm-text-primary);
+                    border-bottom-color: var(--dm-accent);
+                }
+            }
+        }
+    }
+
+    // Inserter search
+    .block-editor-inserter__search {
+        background-color: var(--dm-bg-surface);
+
+        input[type="search"].components-search-control__input {
+            background-color: var(--dm-bg-input);
+            border-color: var(--dm-border);
+            color: var(--dm-text-primary);
+
+            &::placeholder {
+                color: var(--dm-text-tertiary);
+            }
+
+            &:focus {
+                background-color: var(--dm-bg-input);
+                border-color: var(--dm-accent);
+                box-shadow: 0 0 0 1px var(--dm-accent);
+            }
+        }
+    }
+
+    // Inserter block list items
+    .block-editor-block-types-list__list-item {
+        .components-button {
+            background-color: var(--dm-bg-elevated);
+            color: var(--dm-text-primary);
+
+            &:hover {
+                background-color: var(--dm-bg-hover);
+            }
+
+            .block-editor-block-types-list__item-icon {
+                color: var(--dm-text-primary);
+
+                svg {
+                    color: var(--dm-text-primary);
+                }
+            }
+
+            .block-editor-block-types-list__item-title {
+                color: var(--dm-text-primary);
+            }
+        }
+    }
+
+    // Inserter content area
+    .block-editor-inserter__content {
+        background-color: var(--dm-bg-surface);
+    }
+
+    // Quick inserter (inline / slash command popup)
+    .block-editor-inserter__quick-inserter {
+        background-color: var(--dm-bg-surface);
+        color: var(--dm-text-primary);
+        border-color: var(--dm-border);
+
+        .block-editor-inserter__panel-content {
+            background-color: var(--dm-bg-surface);
+            border-color: var(--dm-border);
+
+            svg {
+                color: var(--dm-text-primary);
+            }
+        }
+
+        .block-editor-inserter__quick-inserter-results {
+            border-color: var(--dm-border);
+        }
+    }
+
+    // ======================================================================
+    // List View Sidebar
+    // ======================================================================
+
+    .editor-list-view-sidebar,
+    .edit-post-editor__list-view-panel,
+    .interface-interface-skeleton__secondary-sidebar {
+        background-color: var(--dm-bg-surface);
+        color: var(--dm-text-primary);
+        border-color: var(--dm-border);
+    }
+
+    .block-editor-list-view-tree {
+        color: var(--dm-text-primary);
+
+        .block-editor-list-view-leaf {
+            &:hover {
+                background-color: var(--dm-bg-hover);
+            }
+
+            &.is-selected {
+                background-color: var(--dm-accent-muted);
+            }
+        }
+
+        .components-button {
+            color: var(--dm-text-primary);
+
+            &:hover {
+                color: var(--dm-text-primary);
+                background-color: var(--dm-bg-hover);
+            }
+        }
+    }
+
+    // ======================================================================
+    // Notices Bar
+    // ======================================================================
+
+    .editor-notices,
+    .components-notice-list {
+        .components-notice {
+            background-color: var(--dm-bg-elevated);
+            color: var(--dm-text-primary);
+            border-color: var(--dm-border);
+
+            .components-notice__content {
+                color: var(--dm-text-primary);
+            }
+
+            .components-notice__action.components-button {
+                color: var(--dm-accent);
+
+                &:hover {
+                    color: var(--dm-accent-hover);
+                }
+            }
+
+            .components-notice__dismiss {
+                color: var(--dm-text-secondary);
+
+                &:hover {
+                    color: var(--dm-text-primary);
+                }
+            }
+
+            // Notice type variants
+            &.is-success {
+                border-left-color: var(--dm-success);
+            }
+
+            &.is-warning {
+                border-left-color: var(--dm-warning);
+            }
+
+            &.is-error {
+                border-left-color: var(--dm-error);
+            }
+
+            &.is-info {
+                border-left-color: var(--dm-info);
+            }
+        }
+    }
+
+    // ======================================================================
+    // Snackbar
+    // ======================================================================
+
+    .components-snackbar-list {
+        .components-snackbar {
+            background-color: var(--dm-bg-elevated);
+            color: var(--dm-text-primary);
+            border-color: var(--dm-border);
+            box-shadow: var(--dm-shadow);
+
+            .components-snackbar__content {
+                color: var(--dm-text-primary);
+            }
+
+            .components-snackbar__action.components-button {
+                color: var(--dm-accent);
+            }
+        }
+    }
+
+    // ======================================================================
+    // Popover / Dropdown Menus
+    // ======================================================================
+
+    .components-popover {
+        .components-popover__content {
+            background-color: var(--dm-bg-elevated);
+            border-color: var(--dm-border);
+            color: var(--dm-text-primary);
+            box-shadow: var(--dm-shadow);
+
+            // Text and icon defaults inside popovers
+            div,
+            span,
+            p,
+            label {
+                color: var(--dm-text-primary);
+            }
+
+            svg {
+                color: var(--dm-text-secondary);
+            }
+
+            // Table of contents
+            .table-of-contents__counts {
+                li {
+                    color: var(--dm-text-primary);
+                }
+            }
+        }
+    }
+
+    .components-dropdown-menu__menu {
+        background-color: var(--dm-bg-elevated);
+        border-color: var(--dm-border);
+        color: var(--dm-text-primary);
+
+        .components-menu-item__button,
+        .components-menu-item__button.components-button,
+        .components-button {
+            color: var(--dm-text-primary);
+
+            &:hover {
+                background-color: var(--dm-bg-hover);
+                color: var(--dm-text-primary);
+            }
+
+            &:focus {
+                box-shadow: 0 0 0 2px var(--dm-accent);
+            }
+
+            svg {
+                color: var(--dm-text-secondary);
+            }
+        }
+
+        .components-menu-group + .components-menu-group {
+            border-top-color: var(--dm-border);
+        }
+    }
+
+    // ======================================================================
+    // Modal Dialogs
+    // ======================================================================
+
+    .components-modal__screen-overlay {
+        background-color: rgba(0, 0, 0, 0.6);
+    }
+
+    .components-modal__frame {
+        background-color: var(--dm-bg-surface);
+        color: var(--dm-text-primary);
+        border-color: var(--dm-border);
+        box-shadow: var(--dm-shadow);
+
+        .components-modal__header {
+            background-color: var(--dm-bg-surface);
+            border-bottom-color: var(--dm-border);
+
+            .components-modal__header-heading {
+                color: var(--dm-text-primary);
+            }
+
+            .components-button {
+                color: var(--dm-text-secondary);
+
+                &:hover {
+                    color: var(--dm-text-primary);
+                }
+            }
+        }
+
+        .components-modal__content {
+            color: var(--dm-text-primary);
+
+            p,
+            label,
+            span {
+                color: var(--dm-text-primary);
+            }
+        }
+    }
+
+    // ======================================================================
+    // @wordpress/components Primitives — Direct Overrides
+    //
+    // Most component tokens are handled by _wp-overrides.scss via
+    // --wp-components-color-* custom properties. The rules below catch
+    // components with hardcoded backgrounds or colors that don't read
+    // from those tokens.
+    // ======================================================================
+
+    // TextControl, NumberControl, SearchControl
+    .components-text-control__input,
+    .components-number-control input[type="number"],
+    .components-search-control__input {
+        background-color: var(--dm-bg-input);
+        border-color: var(--dm-border);
+        color: var(--dm-text-primary);
+
+        &::placeholder {
+            color: var(--dm-text-tertiary);
+        }
+
+        &:focus {
+            border-color: var(--dm-accent);
+            box-shadow: 0 0 0 1px var(--dm-accent);
+        }
+    }
+
+    // SelectControl
+    .components-select-control__input,
+    .components-custom-select-control__button {
+        background-color: var(--dm-bg-input);
+        border-color: var(--dm-border);
+        color: var(--dm-text-primary);
+
+        &:focus {
+            border-color: var(--dm-accent);
+            box-shadow: 0 0 0 1px var(--dm-accent);
+        }
+    }
+
+    // ToggleControl
+    .components-form-toggle {
+        .components-form-toggle__track {
+            background-color: var(--dm-bg-active);
+            border-color: var(--dm-border);
+        }
+
+        &.is-checked .components-form-toggle__track {
+            background-color: var(--dm-accent);
+            border-color: var(--dm-accent);
+        }
+    }
+
+    // RangeControl
+    .components-range-control__wrapper {
+        .components-range-control__slider {
+            &::-webkit-slider-runnable-track {
+                background: var(--dm-bg-active);
+            }
+
+            &::-webkit-slider-thumb {
+                background: var(--dm-accent);
+                border-color: var(--dm-accent);
+            }
+        }
+
+        .components-range-control__number {
+            background-color: var(--dm-bg-input);
+            border-color: var(--dm-border);
+            color: var(--dm-text-primary);
+        }
+    }
+
+    // TextareaControl
+    .components-textarea-control__input {
+        background-color: var(--dm-bg-input);
+        border-color: var(--dm-border);
+        color: var(--dm-text-primary);
+
+        &::placeholder {
+            color: var(--dm-text-tertiary);
+        }
+
+        &:focus {
+            border-color: var(--dm-accent);
+            box-shadow: 0 0 0 1px var(--dm-accent);
+        }
+    }
+
+    // Card component (used in some sidebar panels)
+    .components-card {
+        background-color: var(--dm-bg-elevated);
+        border-color: var(--dm-border);
+        color: var(--dm-text-primary);
+
+        .components-card__header {
+            border-bottom-color: var(--dm-border);
+        }
+
+        .components-card__body {
+            color: var(--dm-text-primary);
+        }
+
+        .components-card__footer {
+            border-top-color: var(--dm-border);
+        }
+    }
+
+    // TabPanel (generic, used in inserter and sidebar)
+    .components-tab-panel__tab-content {
+        color: var(--dm-text-primary);
+    }
+
+    // Toolbar (horizontal button group in header)
+    .components-toolbar,
+    .components-toolbar-group {
+        border-color: var(--dm-border);
+
+        .components-button {
+            color: var(--dm-text-primary);
+
+            &:hover {
+                background-color: var(--dm-bg-hover);
+            }
+
+            &.is-pressed,
+            &.is-active {
+                background-color: var(--dm-bg-active);
+                color: var(--dm-text-primary);
+            }
+        }
+    }
+
+    // Tooltip
+    .components-tooltip {
+        background-color: var(--dm-bg-elevated);
+        color: var(--dm-text-primary);
+        border-color: var(--dm-border);
+    }
+
+    // BaseControl labels
+    .components-base-control {
+        .components-base-control__label {
+            color: var(--dm-text-primary);
+        }
+
+        .components-base-control__help {
+            color: var(--dm-text-secondary);
+        }
+    }
+
+    // Color palette / indicator (block editor color pickers)
+    .components-color-palette__custom-color-wrapper {
+        background-color: var(--dm-bg-elevated);
+    }
+
+    .components-color-picker {
+        background-color: var(--dm-bg-elevated);
+    }
+
+    // Focal point picker
+    .components-focal-point-picker-wrapper {
+        background-color: var(--dm-bg-elevated);
+    }
+
+    // Guide / Welcome modal
+    .components-guide {
+        background-color: var(--dm-bg-surface);
+        color: var(--dm-text-primary);
+    }
+
+    // ======================================================================
+    // Publish / Pre-publish Panel
+    // ======================================================================
+
+    .editor-post-publish-panel,
+    .editor-post-publish-panel__header,
+    .editor-post-publish-panel__content {
+        background-color: var(--dm-bg-surface);
+        color: var(--dm-text-primary);
+
+        .components-panel__body {
+            border-color: var(--dm-border);
+        }
+
+        // Emotion text color override
+        [class*="css-"] {
+            color: var(--dm-text-primary) !important;
+        }
+    }
+
+    .editor-post-publish-panel__header {
+        border-bottom-color: var(--dm-border);
+
+        .components-button {
+            color: var(--dm-text-primary);
+        }
+    }
+
+    // Pre-publish checks
+    .editor-post-publish-panel__prepublish {
+        background-color: var(--dm-bg-surface);
+        color: var(--dm-text-primary);
+
+        p, label, strong, h2, span, legend {
+            color: var(--dm-text-primary) !important;
+        }
+
+        .components-radio-control__option-description {
+            color: var(--dm-text-secondary) !important;
+        }
+
+        .components-panel__body {
+            background-color: var(--dm-bg-surface) !important;
+
+            .components-panel__body-title {
+                color: var(--dm-text-primary) !important;
+
+                &:hover {
+                    background-color: var(--dm-bg-hover) !important;
+                }
+
+                .components-button {
+                    color: var(--dm-text-primary) !important;
+                }
+            }
+        }
+    }
+
+    // Site card in publish panel
+    .components-site-card {
+        background-color: var(--dm-bg-base) !important;
+        border-color: var(--dm-border) !important;
+        color: var(--dm-text-primary);
+
+        .components-site-name,
+        .components-site-home {
+            color: var(--dm-text-primary) !important;
+        }
+    }
+
+    // Datetime picker in publish panel
+    .components-datetime {
+        color: var(--dm-text-primary) !important;
+
+        .components-datetime__time-legend,
+        .components-datetime__time-separator {
+            color: var(--dm-text-secondary) !important;
+        }
+    }
+
+    // Publish panel footer
+    .editor-post-publish-panel__footer {
+        border-color: var(--dm-border);
+        color: var(--dm-text-primary);
+
+        label {
+            color: var(--dm-text-primary) !important;
+        }
+    }
+
+    // Publish actions skeleton container
+    .interface-interface-skeleton__actions {
+        background-color: var(--dm-bg-surface) !important;
+        color: var(--dm-text-primary) !important;
+    }
+
+    // Global: panel body title hover (WP core sets #f0f0f0)
+    .components-panel__body > .components-panel__body-title:hover {
+        background-color: var(--dm-bg-hover) !important;
+    }
+
+    // Post-publish success panel
+    .post-publish-panel__postpublish {
+        .post-publish-panel__postpublish-header {
+            color: var(--dm-text-primary);
+        }
+
+        .post-publish-panel__postpublish-post-address__copy-button-wrap input {
+            background-color: var(--dm-bg-input);
+            border-color: var(--dm-border);
+            color: var(--dm-text-primary);
+        }
+    }
+}

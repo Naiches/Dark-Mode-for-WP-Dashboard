@@ -1,0 +1,465 @@
+// ==========================================================================
+// Admin Shell
+// ==========================================================================
+// Admin bar, admin menu, screen meta, footer, and body/wpbody wrappers.
+// Scoped under body.wp-admin.dark-mode.
+// ==========================================================================
+
+body.wp-admin.dark-mode {
+
+    // Smooth transition for the toggle experience
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+
+    color: var(--dm-text-primary);
+    background-color: var(--dm-bg-base);
+
+    // ======================================================================
+    // Body / WP Wrap
+    // ======================================================================
+
+    #wpwrap {
+        background-color: var(--dm-bg-base);
+    }
+
+    #wpcontent,
+    #wpbody {
+        background-color: var(--dm-bg-base);
+    }
+
+    #wpbody-content {
+        background-color: var(--dm-bg-base);
+    }
+
+    // ======================================================================
+    // Admin Bar (#wpadminbar)
+    // ======================================================================
+
+    #wpadminbar {
+        background: var(--dm-adminbar-bg);
+        border-bottom: 1px solid var(--dm-border-subtle);
+
+        .ab-item,
+        a.ab-item,
+        > #wp-toolbar span.ab-label,
+        > #wp-toolbar span.noticon {
+            color: var(--dm-text-primary);
+        }
+
+        .ab-icon,
+        .ab-icon::before,
+        .ab-item::before,
+        .ab-item::after {
+            color: var(--dm-text-secondary);
+        }
+
+        // Top-level hover / focus
+        &:not(.mobile) .ab-top-menu > li:hover > .ab-item,
+        &:not(.mobile) .ab-top-menu > li > .ab-item:focus,
+        &.nojq .quicklinks .ab-top-menu > li > .ab-item:focus,
+        &.nojs .ab-top-menu > li.menupop:hover > .ab-item,
+        .ab-top-menu > li.menupop.hover > .ab-item {
+            color: var(--dm-text-primary);
+            background: var(--dm-bg-hover);
+        }
+
+        &:not(.mobile) > #wp-toolbar li:hover span.ab-label,
+        &:not(.mobile) > #wp-toolbar li.hover span.ab-label,
+        &:not(.mobile) > #wp-toolbar a:focus span.ab-label {
+            color: var(--dm-text-primary);
+        }
+
+        &:not(.mobile) li:hover .ab-icon::before,
+        &:not(.mobile) li:hover .ab-item::before,
+        &:not(.mobile) li:hover .ab-item::after,
+        &:not(.mobile) li:hover #adminbarsearch::before {
+            color: var(--dm-text-primary);
+        }
+
+        // Submenus
+        .menupop .ab-sub-wrapper {
+            background: var(--dm-bg-elevated);
+        }
+
+        .quicklinks .menupop ul.ab-sub-secondary,
+        .quicklinks .menupop ul.ab-sub-secondary .ab-submenu {
+            background: var(--dm-bg-surface);
+        }
+
+        .ab-submenu .ab-item,
+        .quicklinks .menupop ul li a,
+        .quicklinks .menupop.hover ul li a,
+        &.nojs .quicklinks .menupop:hover ul li a {
+            color: var(--dm-text-secondary);
+        }
+
+        .quicklinks li .blavatar,
+        .menupop .menupop > .ab-item::before {
+            color: var(--dm-text-secondary);
+        }
+
+        .quicklinks .menupop ul li a:hover,
+        .quicklinks .menupop ul li a:focus,
+        .quicklinks .menupop ul li a:hover strong,
+        .quicklinks .menupop ul li a:focus strong,
+        .quicklinks .ab-sub-wrapper .menupop.hover > a,
+        .quicklinks .menupop.hover ul li a:hover,
+        .quicklinks .menupop.hover ul li a:focus,
+        &.nojs .quicklinks .menupop:hover ul li a:hover,
+        &.nojs .quicklinks .menupop:hover ul li a:focus,
+        li:hover .ab-icon::before,
+        li:hover .ab-item::before,
+        li a:focus .ab-icon::before,
+        li .ab-item:focus::before,
+        li .ab-item:focus .ab-icon::before,
+        li.hover .ab-icon::before,
+        li.hover .ab-item::before,
+        li:hover #adminbarsearch::before,
+        li #adminbarsearch.adminbar-focused::before {
+            color: var(--dm-accent-hover);
+        }
+
+        .quicklinks li a:hover .blavatar,
+        .quicklinks li a:focus .blavatar,
+        .quicklinks .ab-sub-wrapper .menupop.hover > a .blavatar,
+        .menupop .menupop > .ab-item:hover::before {
+            color: var(--dm-accent-hover);
+        }
+
+        &.mobile .quicklinks .ab-icon::before,
+        &.mobile .quicklinks .ab-item::before {
+            color: var(--dm-text-secondary);
+        }
+
+        &.mobile .quicklinks .hover .ab-icon::before,
+        &.mobile .quicklinks .hover .ab-item::before {
+            color: var(--dm-text-secondary);
+        }
+
+        // Search
+        #adminbarsearch::before {
+            color: var(--dm-text-secondary);
+        }
+
+        > #wp-toolbar > #wp-admin-bar-top-secondary > #wp-admin-bar-search #adminbarsearch input.adminbar-input:focus {
+            color: var(--dm-text-primary);
+            background: var(--dm-bg-input);
+        }
+
+        // Notifications
+        .wp-ui-notification {
+            background-color: var(--dm-error);
+            color: var(--dm-text-inverse);
+        }
+
+        // My Account avatar
+        .quicklinks li#wp-admin-bar-my-account.with-avatar > a img {
+            border-color: var(--dm-border);
+            background-color: var(--dm-border);
+        }
+
+        #wp-admin-bar-user-info .display-name {
+            color: var(--dm-text-primary);
+        }
+
+        #wp-admin-bar-user-info a:hover .display-name {
+            color: var(--dm-accent-hover);
+        }
+
+        #wp-admin-bar-user-info .username {
+            color: var(--dm-text-secondary);
+        }
+
+        // Recovery mode
+        #wp-admin-bar-recovery-mode {
+            color: var(--dm-text-primary);
+            background-color: var(--dm-error);
+        }
+
+        #wp-admin-bar-recovery-mode .ab-item,
+        #wp-admin-bar-recovery-mode a.ab-item {
+            color: var(--dm-text-primary);
+        }
+    }
+
+    // ======================================================================
+    // Admin Menu (#adminmenu)
+    // ======================================================================
+
+    #adminmenuback,
+    #adminmenuwrap,
+    #adminmenu {
+        background: var(--dm-bg-base);
+    }
+
+    #adminmenuback {
+        border-right: 1px solid var(--dm-border-subtle);
+    }
+
+    #adminmenu a {
+        color: var(--dm-text-primary);
+    }
+
+    #adminmenu div.wp-menu-image::before {
+        color: var(--dm-text-secondary);
+    }
+
+    // Hover states
+    #adminmenu a:hover,
+    #adminmenu li.menu-top:hover,
+    #adminmenu li.opensub > a.menu-top,
+    #adminmenu li > a.menu-top:focus {
+        color: var(--dm-text-primary);
+        background-color: var(--dm-accent-muted);
+    }
+
+    #adminmenu li.menu-top:hover div.wp-menu-image::before,
+    #adminmenu li.opensub > a.menu-top div.wp-menu-image::before {
+        color: var(--dm-text-primary);
+    }
+
+    // Current / active menu item
+    #adminmenu li.current a.menu-top,
+    #adminmenu li.wp-has-current-submenu a.wp-has-current-submenu,
+    #adminmenu li.wp-has-current-submenu .wp-submenu .wp-submenu-head,
+    .folded #adminmenu li.current.menu-top {
+        color: var(--dm-text-primary);
+        background: var(--dm-accent-muted);
+    }
+
+    #adminmenu li.wp-has-current-submenu div.wp-menu-image::before,
+    #adminmenu a.current:hover div.wp-menu-image::before,
+    #adminmenu li.wp-has-current-submenu a:focus div.wp-menu-image::before,
+    #adminmenu li.wp-has-current-submenu.opensub div.wp-menu-image::before,
+    #adminmenu li:hover div.wp-menu-image::before,
+    #adminmenu li a:focus div.wp-menu-image::before,
+    #adminmenu li.opensub div.wp-menu-image::before {
+        color: var(--dm-text-primary);
+    }
+
+    // Active tab indicator (arrow pointing to content area)
+    ul#adminmenu a.wp-has-current-submenu::after,
+    ul#adminmenu > li.current > a.current::after {
+        border-right-color: var(--dm-bg-base);
+    }
+
+    // Submenus — slightly lighter than sidebar base, but NOT the same as content area
+    #adminmenu .wp-submenu,
+    #adminmenu .wp-has-current-submenu .wp-submenu,
+    #adminmenu .wp-has-current-submenu.opensub .wp-submenu,
+    .folded #adminmenu .wp-has-current-submenu .wp-submenu,
+    #adminmenu a.wp-has-current-submenu:focus + .wp-submenu {
+        background: var(--dm-bg-input);
+    }
+
+    #adminmenu li.wp-has-submenu.wp-not-current-submenu.opensub:hover::after {
+        border-right-color: var(--dm-bg-input);
+    }
+
+    #adminmenu .wp-submenu .wp-submenu-head {
+        color: var(--dm-text-secondary);
+    }
+
+    #adminmenu .wp-submenu a,
+    #adminmenu .wp-has-current-submenu .wp-submenu a,
+    .folded #adminmenu .wp-has-current-submenu .wp-submenu a,
+    #adminmenu a.wp-has-current-submenu:focus + .wp-submenu a,
+    #adminmenu .wp-has-current-submenu.opensub .wp-submenu a {
+        color: var(--dm-text-secondary);
+
+        &:focus,
+        &:hover {
+            color: var(--dm-accent-hover);
+        }
+    }
+
+    // Submenu current item
+    #adminmenu .wp-submenu li.current a,
+    #adminmenu a.wp-has-current-submenu:focus + .wp-submenu li.current a,
+    #adminmenu .wp-has-current-submenu.opensub .wp-submenu li.current a {
+        color: var(--dm-text-primary);
+
+        &:hover,
+        &:focus {
+            color: var(--dm-accent-hover);
+        }
+    }
+
+    // Bubble notifications (update counts, awaiting mod)
+    #adminmenu .awaiting-mod,
+    #adminmenu .update-plugins {
+        color: var(--dm-text-primary);
+        background: var(--dm-error);
+    }
+
+    #adminmenu li.current a .awaiting-mod,
+    #adminmenu li a.wp-has-current-submenu .update-plugins,
+    #adminmenu li:hover a .awaiting-mod,
+    #adminmenu li.menu-top:hover > a .update-plugins {
+        color: var(--dm-text-primary);
+        background: var(--dm-bg-surface);
+    }
+
+    // Collapse button
+    #collapse-button {
+        color: var(--dm-text-secondary);
+    }
+
+    #collapse-button:hover,
+    #collapse-button:focus {
+        color: var(--dm-accent-hover);
+    }
+
+    // Responsive toggle
+    div#wp-responsive-toggle a::before {
+        color: var(--dm-text-secondary);
+    }
+
+    &.wp-responsive-open div#wp-responsive-toggle a {
+        border-color: transparent;
+        background: var(--dm-accent);
+    }
+
+    &.wp-responsive-open #wpadminbar #wp-admin-bar-menu-toggle a {
+        background: var(--dm-bg-surface);
+    }
+
+    &.wp-responsive-open #wpadminbar #wp-admin-bar-menu-toggle .ab-icon::before {
+        color: var(--dm-text-secondary);
+    }
+
+    // ======================================================================
+    // Screen Meta (#screen-meta)
+    // ======================================================================
+
+    #screen-meta {
+        background-color: var(--dm-bg-elevated);
+        border-color: var(--dm-border);
+    }
+
+    #screen-meta-links {
+
+        .show-settings {
+            color: var(--dm-text-secondary);
+            box-shadow: none;
+
+            &:hover,
+            &:focus,
+            &:active {
+                color: var(--dm-text-primary);
+
+                &::before,
+                &::after {
+                    color: var(--dm-text-primary);
+                }
+            }
+        }
+    }
+
+    #contextual-help-link-wrap,
+    #screen-options-link-wrap {
+        color: var(--dm-text-secondary);
+
+        button {
+            background-color: var(--dm-bg-elevated);
+            border-color: var(--dm-border);
+            color: var(--dm-text-secondary);
+
+            &::after {
+                color: var(--dm-text-secondary);
+            }
+
+            &:hover {
+                background-color: var(--dm-bg-hover);
+                border-color: var(--dm-border);
+                color: var(--dm-text-primary);
+
+                &::after {
+                    color: var(--dm-text-primary);
+                }
+            }
+        }
+    }
+
+    #contextual-help-back {
+        background-color: var(--dm-bg-base);
+        border-color: var(--dm-border);
+    }
+
+    #contextual-help-wrap,
+    #screen-options-wrap {
+
+        h5,
+        legend {
+            color: var(--dm-text-primary);
+        }
+    }
+
+    .contextual-help-tabs {
+
+        .active a {
+            background-color: var(--dm-bg-base);
+            border-color: var(--dm-border);
+            color: var(--dm-text-secondary);
+        }
+
+        a:hover {
+            color: var(--dm-text-primary);
+        }
+    }
+
+    // ======================================================================
+    // Footer (#wpfooter)
+    // ======================================================================
+
+    #wpfooter {
+        background-color: var(--dm-bg-base);
+        color: var(--dm-text-tertiary);
+
+        a {
+            color: var(--dm-accent);
+
+            &:hover {
+                color: var(--dm-accent-hover);
+            }
+        }
+
+        p {
+            color: var(--dm-text-tertiary);
+        }
+    }
+
+    // ======================================================================
+    // WP Core UI Classes
+    // ======================================================================
+
+    .wp-ui-primary {
+        color: var(--dm-text-primary);
+        background-color: var(--dm-bg-base);
+    }
+
+    .wp-ui-text-primary {
+        color: var(--dm-bg-base);
+    }
+
+    .wp-ui-highlight {
+        color: var(--dm-text-primary);
+        background-color: var(--dm-accent);
+    }
+
+    .wp-ui-text-highlight {
+        color: var(--dm-accent);
+    }
+
+    .wp-ui-notification {
+        color: var(--dm-text-primary);
+        background-color: var(--dm-error);
+    }
+
+    .wp-ui-text-notification {
+        color: var(--dm-error);
+    }
+
+    .wp-ui-text-icon {
+        color: var(--dm-text-secondary);
+    }
+}

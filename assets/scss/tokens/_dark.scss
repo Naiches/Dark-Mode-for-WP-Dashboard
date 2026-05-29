@@ -1,0 +1,84 @@
+// ==========================================================================
+// Dark Mode Design Tokens
+// ==========================================================================
+//
+// DEPTH HIERARCHY (darker = further back, lighter = floating on top):
+//
+//   base  (#1a1e26)  Page background, content area, sidebar, footer, admin bar
+//         ↓          Everything at "ground level" — the canvas you build on
+//   surface (#252a34)  Cards, postboxes, panels, notices, modals, tables
+//         ↓          Elevated containers that visually float above base
+//   elevated (#252a34) Dropdowns, popovers, tooltips (same value as surface,
+//         ↓          reserved for future depth separation)
+//   hover (#3d4555)  Interactive hover state on any element
+//   active (#4a5366) Selected / pressed / current state
+//
+// USAGE RULES — every module MUST follow these:
+//
+//   Page-level backgrounds       → --dm-bg-base
+//     #wpwrap, #wpcontent, #wpbody-content, .wrap, #mainform, footers,
+//     tab wrappers, nav bars, sidebar, admin bar
+//
+//   Cards / elevated containers  → --dm-bg-surface
+//     .postbox, .card, .notice, .widefat, modal content, panels,
+//     list items, summary boxes, plugin cards, any "box" on the page
+//
+//   Form inputs / textareas      → --dm-bg-input
+//     All input[type=text/number/email/url/password], select, textarea
+//
+//   Interactive states           → --dm-bg-hover / --dm-bg-active
+//     Hover on rows, buttons, tabs. Active/selected/current items.
+//
+//   Text: 3-tier hierarchy       → primary > secondary > tertiary
+//     primary:   headings, body text, labels, table cells
+//     secondary: descriptions, muted labels, placeholders, timestamps
+//     tertiary:  disabled text, copyright, very low-emphasis
+//
+//   Borders: 3-tier hierarchy    → subtle < default < strong
+//     subtle:  card edges, soft separators (e.g. postbox border)
+//     default: most borders — table rows, form fields, dividers
+//     strong:  emphasized borders — focus rings, active tab edges
+//
+//   NEVER hardcode hex colors in core/ editor/ or plugins/ partials.
+//   ALWAYS use var(--dm-*). If a new token is needed, add it here first.
+//
+// ==========================================================================
+
+body.wp-admin.dark-mode {
+    color-scheme: dark;
+
+    // --- Backgrounds (depth hierarchy) ---
+    --dm-bg-base:        #1a1e26;   // Page bg, content area, sidebar, footer
+    --dm-adminbar-bg:    #1a1e26;   // Admin bar (matches base)
+    --dm-bg-surface:     #252a34;   // Cards, postboxes, panels, notices
+    --dm-bg-elevated:    #252a34;   // Dropdowns, popovers (same as surface for now)
+    --dm-bg-input:       #1e232c;   // Form inputs, textareas, code blocks
+    --dm-bg-hover:       #3d4555;   // Hover state
+    --dm-bg-active:      #4a5366;   // Active / selected / pressed state
+
+    // --- Text (3-tier hierarchy) ---
+    --dm-text-primary:   #eceff4;   // Headings, body, labels, values
+    --dm-text-secondary: #a0aab6;   // Descriptions, muted, timestamps
+    --dm-text-tertiary:  #6b7685;   // Disabled, copyright, ultra-low-emphasis
+    --dm-text-inverse:   #1b1f27;   // Text on accent/bright backgrounds
+
+    // --- Borders (3-tier hierarchy) ---
+    --dm-border:         #3b4252;   // Default — most borders
+    --dm-border-subtle:  #2e3440;   // Soft — card edges, light separators
+    --dm-border-strong:  #4c566a;   // Emphasized — focus rings, active state
+
+    // --- Accent ---
+    --dm-accent:         #6b9cff;   // Links, focus rings, primary actions
+    --dm-accent-hover:   #8db4ff;   // Accent hover state
+    --dm-accent-muted:   #486bb2;   // Accent backgrounds (sidebar active, badges, tags)
+
+    // --- Semantic ---
+    --dm-success:        #4ade80;
+    --dm-warning:        #fbbf24;
+    --dm-error:          #f87171;
+    --dm-info:           #60a5fa;
+
+    // --- Shadows ---
+    --dm-shadow:         0 2px 8px rgba(0, 0, 0, 0.4);
+    --dm-shadow-lg:      0 8px 24px rgba(0, 0, 0, 0.5);
+}

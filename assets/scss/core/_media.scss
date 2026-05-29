@@ -1,0 +1,384 @@
+// ==========================================================================
+// Media Library
+// ==========================================================================
+// Media modal, toolbar, sidebar, grid/list views, image editor, and
+// attachment details. Scoped under body.wp-admin.dark-mode.
+// ==========================================================================
+
+body.wp-admin.dark-mode {
+
+    // ======================================================================
+    // Media Modal (.media-modal)
+    // ======================================================================
+
+    .media-modal {
+
+        // Close button
+        button.media-modal-close {
+            background-color: var(--dm-bg-base);
+            border-color: var(--dm-border-subtle);
+
+            &:hover {
+                background-color: var(--dm-bg-hover);
+                border-color: var(--dm-border);
+
+                span::before {
+                    color: var(--dm-text-primary);
+                }
+            }
+
+            span::before {
+                color: var(--dm-text-secondary);
+            }
+        }
+
+        // Left-hand menu (classic media uploader)
+        .media-menu {
+            background: var(--dm-bg-elevated);
+            border-color: var(--dm-border);
+
+            a {
+                color: var(--dm-accent);
+
+                &:hover {
+                    color: var(--dm-accent-hover);
+                }
+            }
+
+            .separator {
+                border-color: var(--dm-border);
+            }
+
+            .active,
+            .active:hover {
+                color: var(--dm-text-primary);
+            }
+        }
+
+        // Router tabs (Insert Media / Create Gallery etc.)
+        .media-router {
+
+            a {
+                color: var(--dm-accent);
+
+                &:hover {
+                    color: var(--dm-accent-hover);
+                }
+            }
+
+            .active {
+                color: var(--dm-text-primary);
+                background: var(--dm-bg-base);
+                border-color: var(--dm-border);
+            }
+        }
+
+        // ---- Modal Content Wrapper ------------------------------------
+
+        &-content {
+            background-color: var(--dm-bg-surface) !important;
+            border-color: var(--dm-border);
+
+            .media-frame-title,
+            .media-frame-content {
+                background-color: var(--dm-bg-surface) !important;
+                border-color: var(--dm-border);
+                color: var(--dm-text-primary);
+
+                h1 {
+                    color: var(--dm-text-primary);
+                }
+            }
+
+            .media-frame-content {
+
+                .setting span {
+                    color: var(--dm-text-secondary);
+                }
+
+                .upload-ui {
+
+                    h2,
+                    p {
+                        color: var(--dm-text-primary);
+                    }
+                }
+            }
+
+            // Bottom toolbar
+            .media-frame-toolbar .media-toolbar {
+                border-color: var(--dm-border);
+            }
+
+            // Hide router bottom border when router is hidden
+            .media-frame.hide-router .media-frame-title {
+                border-bottom: none;
+            }
+        }
+
+        // Selection bar
+        .media-selection::after {
+            background-image: none;
+        }
+
+        // ---- Attachments Grid ----------------------------------------
+
+        .wp-core-ui {
+
+            .attachment {
+                background: var(--dm-bg-base);
+
+                .filename {
+                    background: var(--dm-bg-base);
+                    color: var(--dm-text-secondary);
+                }
+            }
+
+            .attachment-preview {
+                background: var(--dm-bg-base);
+                border: 1px solid var(--dm-border);
+                box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.2);
+            }
+
+            .attachment.selected {
+                box-shadow: inset 0 0 0 5px var(--dm-bg-hover), inset 0 0 0 7px var(--dm-accent);
+            }
+
+            .attachment:focus,
+            .attachment.details {
+                box-shadow: inset 0 0 2px 3px var(--dm-bg-hover), inset 0 0 0 7px var(--dm-accent);
+            }
+        }
+
+        // Check mark on selected attachments
+        .attachment.details .check {
+            background-color: var(--dm-accent);
+            box-shadow: 0 0 0 1px var(--dm-bg-base), 0 0 0 2px var(--dm-accent);
+        }
+
+        .media-selection .attachment.selection.details .thumbnail {
+            box-shadow: 0 0 0 1px var(--dm-bg-base), 0 0 0 3px var(--dm-accent);
+        }
+
+        // Progress bar
+        .media-item .bar,
+        .media-progress-bar div {
+            background-color: var(--dm-accent);
+        }
+    }
+
+    // ======================================================================
+    // Media Sidebar (.media-sidebar)
+    // ======================================================================
+
+    .media-modal .media-sidebar,
+    .media-sidebar {
+        background: var(--dm-bg-base) !important;
+        border-color: var(--dm-border) !important;
+        border-left-color: var(--dm-border) !important;
+        color: var(--dm-text-primary);
+
+        .setting span {
+            color: var(--dm-text-secondary);
+        }
+
+        h2 {
+            color: var(--dm-text-primary);
+        }
+
+        .attachment-info {
+            border-color: var(--dm-border);
+
+            .details {
+                color: var(--dm-text-secondary);
+            }
+
+            .filename {
+                color: var(--dm-text-primary);
+            }
+        }
+    }
+
+    // ======================================================================
+    // Media Frame Form Inputs (inside modal)
+    // ======================================================================
+
+    .media-frame {
+
+        input[type="text"],
+        input[type="password"],
+        input[type="number"],
+        input[type="search"],
+        input[type="email"],
+        input[type="url"],
+        select,
+        textarea {
+            background-color: var(--dm-bg-input);
+            border-color: var(--dm-border);
+            color: var(--dm-text-primary);
+
+            &::placeholder {
+                color: var(--dm-text-tertiary);
+            }
+        }
+    }
+
+    // ======================================================================
+    // Toolbar (.media-toolbar)
+    // ======================================================================
+
+    .media-toolbar {
+        background: var(--dm-bg-base) !important;
+        border-color: var(--dm-border);
+        color: var(--dm-text-primary);
+    }
+
+    .attachments-browser {
+        background: var(--dm-bg-surface) !important;
+
+        .media-toolbar {
+            background: var(--dm-bg-surface) !important;
+        }
+
+        .attachments {
+            background: var(--dm-bg-surface);
+        }
+    }
+
+    .media-toolbar-secondary .media-selection .button-link {
+        color: var(--dm-accent);
+
+        &:hover {
+            color: var(--dm-accent-hover);
+        }
+    }
+
+    // ======================================================================
+    // Attachment Details (single image edit page)
+    // ======================================================================
+
+    .media-frame-content,
+    .edit-attachment-frame .attachment-info {
+        background-color: var(--dm-bg-surface) !important;
+        border-color: var(--dm-border);
+        color: var(--dm-text-primary);
+    }
+
+    .edit-attachment-frame .edit-media-header .left,
+    .edit-attachment-frame .edit-media-header .right,
+    &.upload-php .media-modal-close {
+        border-color: var(--dm-border-subtle);
+    }
+
+    // Detail view in modal
+    .media-modal-content {
+
+        .imgedit-wrap .imgedit-settings {
+            background-color: var(--dm-bg-elevated);
+            border-color: var(--dm-border);
+
+            h2 {
+                color: var(--dm-text-primary);
+            }
+        }
+
+        .edit-media-header {
+            background-color: var(--dm-bg-elevated);
+
+            button {
+                background-color: var(--dm-bg-elevated);
+
+                &::before {
+                    color: var(--dm-text-secondary);
+                }
+            }
+        }
+
+        .attachment-media-view {
+            background-color: var(--dm-bg-surface);
+        }
+
+        .edit-attachment-frame {
+
+            .edit-media-header {
+
+                .left,
+                .right {
+                    background-color: var(--dm-bg-elevated);
+                    border-color: var(--dm-border);
+                }
+            }
+
+            .attachment-info {
+                background-color: var(--dm-bg-elevated);
+                border-color: var(--dm-border);
+                color: var(--dm-text-primary);
+
+                span,
+                .filename {
+                    color: var(--dm-text-primary);
+                }
+            }
+        }
+    }
+
+    // ======================================================================
+    // Image Editor
+    // ======================================================================
+
+    .imgedit-group {
+        border-color: var(--dm-border-subtle);
+    }
+
+    .imgedit-settings {
+        background-color: var(--dm-bg-elevated);
+        color: var(--dm-text-primary);
+    }
+
+    // Attachment details page (non-modal)
+    .edit-attachment-frame .attachment-info {
+
+        .details {
+            color: var(--dm-text-secondary);
+        }
+
+        .filename {
+            color: var(--dm-text-primary);
+        }
+    }
+
+    .attachment-details .setting span,
+    .compat-item label span,
+    .media-sidebar .setting span {
+        color: var(--dm-text-secondary);
+    }
+
+    .edit-attachment-frame .attachment-info .filename {
+        color: var(--dm-text-primary);
+    }
+
+    // ======================================================================
+    // Details attachment highlight (non-modal contexts)
+    // ======================================================================
+
+    .details.attachment {
+        box-shadow:
+            inset 0 0 0 3px var(--dm-bg-base),
+            inset 0 0 0 7px var(--dm-accent);
+    }
+
+    // ======================================================================
+    // Media Delete Links
+    // ======================================================================
+
+    .media-modal .delete-attachment,
+    .media-modal .trash-attachment,
+    .media-modal .untrash-attachment {
+        color: var(--dm-error);
+
+        &:hover,
+        &:focus {
+            color: var(--dm-error);
+        }
+    }
+}

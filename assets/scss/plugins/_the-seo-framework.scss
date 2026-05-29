@@ -1,0 +1,190 @@
+// The SEO Framework — Dark Mode overrides
+// Depth hierarchy: base = page bg, surface = cards/panels
+
+body.wp-admin.dark-mode {
+
+  // Tab labels — inactive tabs have light bg from TSF core
+  .tsf-nav-tab-label {
+    background-color: var(--dm-bg-base) !important;
+    border-color: var(--dm-border) !important;
+    color: var(--dm-text-secondary) !important;
+
+    &:hover {
+      background-color: var(--dm-bg-hover) !important;
+      color: var(--dm-text-primary) !important;
+    }
+  }
+
+  // Active tab — radio:checked + label
+  .tsf-nav-tab-radio:checked + .tsf-nav-tab-label {
+    background-color: var(--dm-bg-surface) !important;
+    color: var(--dm-text-primary) !important;
+    border-bottom-color: var(--dm-bg-surface) !important;
+  }
+
+  // Tab content panels
+  .tsf-nav-tab-content {
+    background-color: var(--dm-bg-surface) !important;
+    border-color: var(--dm-border) !important;
+    color: var(--dm-text-primary);
+  }
+
+  // Color picker text
+  .wp-color-result-text {
+    background-color: var(--dm-bg-surface) !important;
+    color: var(--dm-text-primary) !important;
+  }
+
+  // TSF metaboxes wrapper
+  .tsf-metaboxes {
+    color: var(--dm-text-primary);
+  }
+
+  // TSF fields
+  .tsf-fields {
+    color: var(--dm-text-primary);
+
+    label {
+      color: var(--dm-text-primary);
+    }
+  }
+
+  // TSF top buttons (save bar)
+  .tsf-top-wrap {
+    border-color: var(--dm-border);
+  }
+
+  // Separator picker radio labels
+  #tsf-title-separator label,
+  .tsf-fields label {
+    background-color: var(--dm-bg-base) !important;
+    border-color: var(--dm-border) !important;
+    color: var(--dm-text-primary) !important;
+  }
+
+  #tsf-title-separator input:checked + label,
+  .tsf-fields input:checked + label {
+    background-color: var(--dm-accent-muted) !important;
+    border-color: var(--dm-accent-muted) !important;
+    color: var(--dm-text-primary) !important;
+  }
+
+  // ========================================================================
+  // TSF inpost metabox (post edit screen)
+  // ========================================================================
+
+  #tsf-inpost-box .inside {
+    background-color: var(--dm-bg-surface) !important;
+    color: var(--dm-text-primary);
+  }
+
+  // Flex tabs (Algemeen, Sociaal, Zichtbaarheid)
+  .tsf-flex-nav-tab-wrapper {
+    background-color: var(--dm-bg-surface) !important;
+    border-color: var(--dm-border) !important;
+  }
+
+  .tsf-flex-nav-tab-label {
+    background-color: var(--dm-bg-base) !important;
+    border-color: var(--dm-border) !important;
+    color: var(--dm-text-secondary) !important;
+
+    &:hover {
+      background-color: var(--dm-bg-hover) !important;
+      color: var(--dm-text-primary) !important;
+    }
+  }
+
+  .tsf-flex-tab-active + .tsf-flex-nav-tab-label,
+  .tsf-flex-nav-tab-active .tsf-flex-nav-tab-label {
+    background-color: var(--dm-bg-surface) !important;
+    color: var(--dm-text-primary) !important;
+    border-bottom-color: var(--dm-bg-surface) !important;
+  }
+
+  // Tab content panels
+  .tsf-flex-tab-content,
+  .tsf-flex-inpost-tabs-content {
+    background-color: var(--dm-bg-surface) !important;
+    border-color: var(--dm-border) !important;
+    color: var(--dm-text-primary);
+  }
+
+  // Settings rows
+  .tsf-flex-setting {
+    border-color: var(--dm-border) !important;
+    color: var(--dm-text-primary);
+  }
+
+  .tsf-flex-setting-label {
+    background-color: var(--dm-bg-surface) !important;
+    color: var(--dm-text-primary);
+
+    label, strong, div {
+      color: var(--dm-text-primary) !important;
+    }
+  }
+
+  .tsf-flex-setting-input {
+    background-color: var(--dm-bg-surface) !important;
+    color: var(--dm-text-primary);
+  }
+
+  // Counters and pixel bars
+  .tsf-counter-wrap,
+  .tsf-counter {
+    color: var(--dm-text-secondary) !important;
+  }
+
+  .tsf-pixel-counter-wrap {
+    background-color: var(--dm-bg-base) !important;
+  }
+
+  .tsf-pixel-counter-bar {
+    background-color: var(--dm-bg-hover) !important;
+  }
+
+  .tsf-pixel-counter-fluid {
+    box-shadow: none !important;
+  }
+
+  .tsf-pixel-shadow-wrap {
+    background-color: var(--dm-bg-base) !important;
+    color: var(--dm-text-tertiary);
+  }
+
+  // Select blocks
+  .tsf-select-block {
+    color: var(--dm-text-primary);
+
+    select {
+      background-color: var(--dm-bg-input) !important;
+      border-color: var(--dm-border) !important;
+      color: var(--dm-text-primary) !important;
+    }
+  }
+
+  // Checkbox wrappers
+  .tsf-checkbox-wrapper label {
+    color: var(--dm-text-primary) !important;
+  }
+
+  // Help tooltips
+  .tsf-help,
+  .tsf-tooltip-item {
+    color: var(--dm-text-tertiary) !important;
+  }
+
+  // Title wrap (input overlay elements)
+  .tsf-title-wrap,
+  .tsf-title-placeholder-additions,
+  .tsf-title-placeholder-prefix {
+    color: var(--dm-text-tertiary);
+  }
+
+  // No-JS tab fallback
+  .tsf-flex-tab-no-js {
+    background-color: var(--dm-bg-surface) !important;
+    color: var(--dm-text-primary);
+  }
+}

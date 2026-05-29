@@ -1,0 +1,551 @@
+// ==========================================================================
+// Editor Canvas — Inside the Block Editor Iframe
+//
+// This file is compiled SEPARATELY into dark-mode-editor.css and loaded via
+// enqueue_block_editor_assets (inside the iframe). Because the iframe does
+// not inherit CSS from the parent page, we do NOT scope these rules to a
+// body class — PHP controls when this stylesheet is loaded.
+//
+// CSS custom property tokens are declared in the entry point
+// (editor-canvas.scss) so they are available inside the iframe.
+// ==========================================================================
+
+// ======================================================================
+// Writing Area — Base Styles
+// ======================================================================
+
+.editor-styles-wrapper {
+    background-color: var(--dm-bg-base);
+    color: var(--dm-text-primary);
+
+    // Ensure the writing area fills with dark background
+    &.block-editor-writing-flow {
+        background-color: var(--dm-bg-base);
+    }
+}
+
+// ======================================================================
+// Content Typography
+// ======================================================================
+
+.editor-styles-wrapper {
+
+    // Headings
+    h1, h2, h3, h4, h5, h6 {
+        color: var(--dm-text-primary);
+    }
+
+    // Paragraphs and body text
+    p {
+        color: var(--dm-text-primary);
+    }
+
+    // Lists
+    ul, ol {
+        color: var(--dm-text-primary);
+
+        li {
+            color: var(--dm-text-primary);
+        }
+    }
+
+    // Links
+    a {
+        color: var(--dm-accent);
+
+        &:hover {
+            color: var(--dm-accent-hover);
+        }
+
+        &:visited {
+            color: var(--dm-accent);
+        }
+    }
+
+    // Blockquotes
+    blockquote,
+    .wp-block-quote {
+        border-left-color: var(--dm-border);
+        color: var(--dm-text-secondary);
+
+        cite {
+            color: var(--dm-text-tertiary);
+        }
+
+        p {
+            color: var(--dm-text-secondary);
+        }
+    }
+
+    .wp-block-pullquote {
+        border-top-color: var(--dm-border);
+        border-bottom-color: var(--dm-border);
+        color: var(--dm-text-primary);
+
+        blockquote {
+            border-left-color: transparent;
+        }
+
+        cite {
+            color: var(--dm-text-tertiary);
+        }
+    }
+
+    // Code blocks
+    code,
+    kbd {
+        background-color: var(--dm-bg-elevated);
+        color: var(--dm-accent);
+    }
+
+    pre,
+    .wp-block-code {
+        background-color: var(--dm-bg-elevated);
+        border-color: var(--dm-border);
+        color: var(--dm-text-primary);
+
+        code {
+            background-color: transparent;
+            color: inherit;
+        }
+    }
+
+    .wp-block-preformatted {
+        color: var(--dm-text-primary);
+    }
+
+    // Tables
+    table,
+    .wp-block-table {
+        border-color: var(--dm-border);
+        color: var(--dm-text-primary);
+
+        thead {
+            border-bottom-color: var(--dm-border);
+        }
+
+        th {
+            background-color: var(--dm-bg-elevated);
+            border-color: var(--dm-border);
+            color: var(--dm-text-primary);
+        }
+
+        td {
+            border-color: var(--dm-border);
+            color: var(--dm-text-primary);
+        }
+
+        figcaption {
+            color: var(--dm-text-secondary);
+        }
+    }
+
+    .wp-block-table.is-style-stripes {
+        tbody tr:nth-child(odd) {
+            background-color: var(--dm-bg-surface);
+        }
+    }
+
+    // Horizontal rule
+    hr,
+    .wp-block-separator {
+        border-color: var(--dm-border);
+        background-color: var(--dm-border);
+        color: var(--dm-border);
+
+        &:not(.is-style-wide):not(.is-style-dots) {
+            background-color: var(--dm-border);
+        }
+
+        &.is-style-dots::before {
+            color: var(--dm-text-tertiary);
+        }
+    }
+
+    // Captions
+    figcaption,
+    .wp-element-caption {
+        color: var(--dm-text-secondary);
+    }
+
+    // Details / summary
+    .wp-block-details {
+        summary {
+            color: var(--dm-text-primary);
+        }
+    }
+}
+
+// ======================================================================
+// Block UI — Layout, Selection, and Placeholders
+// ======================================================================
+
+.block-editor-block-list__layout {
+    color: var(--dm-text-primary);
+}
+
+// Placeholder / empty block appender
+.block-editor-default-block-appender {
+    .block-editor-default-block-appender__content {
+        color: var(--dm-text-tertiary);
+    }
+}
+
+.block-editor-block-list__empty-placeholder,
+.block-editor-block-list__block .block-editor-block-list__empty-placeholder {
+    color: var(--dm-text-tertiary);
+}
+
+// Block insertion point (the line between blocks)
+.block-editor-block-list__insertion-point-indicator {
+    background-color: var(--dm-accent);
+}
+
+// Block selection / outlines
+.block-editor-block-list__block {
+
+    // Selected block outline
+    &.is-selected::after,
+    &.is-multi-selected::after {
+        border-color: var(--dm-accent);
+    }
+
+    // Hovered block outline
+    &.is-hovered::after,
+    &:hover::after {
+        border-color: var(--dm-border);
+    }
+
+    // Breadcrumb when block is selected
+    .block-editor-block-list__breadcrumb {
+        background-color: var(--dm-accent);
+        color: #ffffff;
+    }
+}
+
+// Block mover (up/down arrows)
+.block-editor-block-mover {
+    .components-button {
+        color: var(--dm-text-primary);
+
+        &:hover {
+            color: var(--dm-accent-hover);
+        }
+    }
+}
+
+// ======================================================================
+// Floating Block Toolbar
+// ======================================================================
+
+.block-editor-block-toolbar,
+.block-editor-block-contextual-toolbar {
+    background-color: var(--dm-bg-elevated);
+    border-color: var(--dm-border);
+    box-shadow: var(--dm-shadow);
+
+    .components-toolbar,
+    .components-toolbar-group {
+        border-color: var(--dm-border);
+    }
+
+    .components-button {
+        color: var(--dm-text-primary);
+
+        &:hover {
+            background-color: var(--dm-bg-hover);
+        }
+
+        &.is-pressed,
+        &.is-active {
+            background-color: var(--dm-bg-active);
+            color: var(--dm-text-primary);
+        }
+
+        svg {
+            fill: currentColor;
+        }
+    }
+
+    // Toolbar dropdown toggle
+    .components-dropdown-menu__toggle {
+        color: var(--dm-text-primary);
+
+        &:hover {
+            background-color: var(--dm-bg-hover);
+        }
+    }
+}
+
+// ======================================================================
+// Block-Specific Overrides
+// ======================================================================
+
+.editor-styles-wrapper {
+
+    // Image block
+    .wp-block-image {
+        figcaption {
+            color: var(--dm-text-secondary);
+        }
+    }
+
+    // Cover block (keep cover block working naturally — only fix fallback text)
+    .wp-block-cover {
+        .wp-block-cover__inner-container {
+            color: var(--dm-text-primary);
+        }
+    }
+
+    // Group block placeholder
+    .wp-block-group__inner-container {
+        color: var(--dm-text-primary);
+    }
+
+    // Columns
+    .wp-block-columns {
+        color: var(--dm-text-primary);
+    }
+
+    // Button block
+    .wp-block-button__link {
+        // Let the user's color settings take precedence — only set defaults
+        &:not(.has-background) {
+            background-color: var(--dm-accent);
+        }
+
+        &:not(.has-text-color) {
+            color: #ffffff;
+        }
+    }
+
+    // List block
+    .wp-block-list {
+        color: var(--dm-text-primary);
+    }
+
+    // Verse block
+    .wp-block-verse {
+        color: var(--dm-text-primary);
+        background-color: var(--dm-bg-elevated);
+        border-color: var(--dm-border);
+    }
+
+    // Embed / video placeholder
+    .wp-block-embed {
+        .components-placeholder {
+            background-color: var(--dm-bg-surface);
+            color: var(--dm-text-primary);
+            border-color: var(--dm-border);
+        }
+    }
+
+    // Placeholder component (generic)
+    .components-placeholder {
+        background-color: var(--dm-bg-surface);
+        color: var(--dm-text-primary);
+        border-color: var(--dm-border);
+
+        .components-placeholder__label {
+            color: var(--dm-text-primary);
+
+            svg {
+                color: var(--dm-text-secondary);
+            }
+        }
+
+        .components-placeholder__instructions {
+            color: var(--dm-text-secondary);
+        }
+
+        .components-placeholder__fieldset {
+            color: var(--dm-text-primary);
+        }
+
+        input[type="url"],
+        input[type="text"],
+        input[type="search"] {
+            background-color: var(--dm-bg-input);
+            border-color: var(--dm-border);
+            color: var(--dm-text-primary);
+
+            &::placeholder {
+                color: var(--dm-text-tertiary);
+            }
+
+            &:focus {
+                border-color: var(--dm-accent);
+                box-shadow: 0 0 0 1px var(--dm-accent);
+            }
+        }
+    }
+
+    // Navigation block
+    .wp-block-navigation {
+        .wp-block-navigation-item__content {
+            color: var(--dm-text-primary);
+        }
+
+        .wp-block-navigation__submenu-container {
+            background-color: var(--dm-bg-elevated);
+            border-color: var(--dm-border);
+        }
+    }
+
+    // Search block
+    .wp-block-search {
+        .wp-block-search__input {
+            background-color: var(--dm-bg-input);
+            border-color: var(--dm-border);
+            color: var(--dm-text-primary);
+
+            &::placeholder {
+                color: var(--dm-text-tertiary);
+            }
+        }
+
+        .wp-block-search__button {
+            background-color: var(--dm-accent);
+            color: #ffffff;
+            border-color: var(--dm-accent);
+        }
+    }
+
+    // Calendar block
+    .wp-block-calendar {
+        table {
+            background-color: var(--dm-bg-surface);
+
+            th {
+                background-color: var(--dm-bg-elevated);
+            }
+        }
+
+        caption {
+            color: var(--dm-text-primary);
+        }
+
+        nav a {
+            color: var(--dm-accent);
+        }
+    }
+
+    // Tag cloud
+    .wp-block-tag-cloud a {
+        color: var(--dm-text-primary);
+    }
+
+    // RSS block
+    .wp-block-rss {
+        color: var(--dm-text-primary);
+
+        a {
+            color: var(--dm-accent);
+        }
+    }
+}
+
+// ======================================================================
+// Block Pattern Preview (within the inserter iframe)
+// ======================================================================
+
+.block-editor-block-preview__container {
+    background-color: var(--dm-bg-surface);
+}
+
+.block-editor-block-preview__content {
+    background-color: var(--dm-bg-base);
+}
+
+// ======================================================================
+// Popovers Inside the Iframe
+// (Link editing popover, inline toolbar, etc.)
+// ======================================================================
+
+.components-popover {
+    .components-popover__content {
+        background-color: var(--dm-bg-elevated);
+        border-color: var(--dm-border);
+        color: var(--dm-text-primary);
+        box-shadow: var(--dm-shadow);
+    }
+}
+
+// Link editing popover
+.block-editor-link-control {
+    background-color: var(--dm-bg-elevated);
+
+    .block-editor-link-control__search-input {
+        .components-base-control__field {
+            input {
+                background-color: var(--dm-bg-input);
+                border-color: var(--dm-border);
+                color: var(--dm-text-primary);
+
+                &::placeholder {
+                    color: var(--dm-text-tertiary);
+                }
+
+                &:focus {
+                    border-color: var(--dm-accent);
+                }
+            }
+        }
+    }
+
+    .block-editor-link-control__search-results {
+        background-color: var(--dm-bg-elevated);
+
+        .block-editor-link-control__search-item {
+            color: var(--dm-text-primary);
+            border-bottom-color: var(--dm-border);
+
+            &:hover {
+                background-color: var(--dm-bg-hover);
+            }
+
+            .block-editor-link-control__search-item-title {
+                color: var(--dm-text-primary);
+            }
+
+            .block-editor-link-control__search-item-info {
+                color: var(--dm-text-secondary);
+            }
+        }
+    }
+
+    .block-editor-link-control__setting {
+        color: var(--dm-text-primary);
+        border-top-color: var(--dm-border);
+    }
+}
+
+// ======================================================================
+// Form Controls Inside the Iframe
+// (For blocks that render settings inline like Search, Form blocks)
+// ======================================================================
+
+.editor-styles-wrapper {
+    input[type="text"],
+    input[type="email"],
+    input[type="url"],
+    input[type="search"],
+    input[type="number"],
+    input[type="password"],
+    input[type="tel"],
+    textarea,
+    select {
+        background-color: var(--dm-bg-input);
+        border-color: var(--dm-border);
+        color: var(--dm-text-primary);
+
+        &::placeholder {
+            color: var(--dm-text-tertiary);
+        }
+
+        &:focus {
+            border-color: var(--dm-accent);
+            box-shadow: 0 0 0 1px var(--dm-accent);
+        }
+    }
+}

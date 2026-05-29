@@ -1,0 +1,306 @@
+// Jetpack - Dark Mode overrides
+// Covers: plugin container, stats, dashboard, connection, JITM banners
+
+body.wp-admin.dark-mode {
+
+  // Main plugin container
+  #jp-plugin-container {
+    background-color: var(--dm-bg-base);
+
+    .jp-form-block-fade {
+      background: repeating-linear-gradient(
+        45deg,
+        rgba(25, 31, 37, 0.27),
+        rgba(25, 31, 37, 0.27) 10px,
+        rgba(50, 55, 60, 0.31) 10px,
+        rgba(50, 55, 60, 0.31) 20px
+      );
+    }
+
+    // Search
+    .dops-search .dops-search__icon-navigation {
+      background-color: var(--dm-bg-surface);
+    }
+
+    // Banner info
+    .dops-banner__info .dops-banner__description,
+    .dops-banner__info .dops-banner__list,
+    .dops-banner__info .dops-banner__title {
+      color: var(--dm-text-primary);
+    }
+
+    // Masthead
+    .jp-masthead {
+      background-color: var(--dm-bg-surface);
+
+      .jp-masthead__logo-link svg {
+        fill: var(--dm-text-primary);
+      }
+
+      .jp-masthead__nav .dops-button-group .dops-button {
+        background-color: var(--dm-bg-input);
+        color: var(--dm-text-primary);
+        border: 0;
+
+        &.is-primary {
+          background-color: var(--dm-accent);
+        }
+      }
+    }
+
+    // Lower section
+    .jp-lower {
+      .dops-section-nav {
+        background-color: var(--dm-bg-elevated);
+        box-shadow: none;
+      }
+
+      .dops-card {
+        background-color: var(--dm-bg-surface);
+        box-shadow: none;
+      }
+
+      .dops-section-header {
+        background-color: var(--dm-bg-elevated);
+
+        .dops-section-header__label {
+          color: var(--dm-text-primary);
+
+          .dops-section-header__label-text::before {
+            background: none;
+          }
+        }
+      }
+    }
+
+    // Charts
+    .dops-chart {
+      background-color: var(--dm-bg-elevated);
+      color: var(--dm-text-primary);
+
+      .dops-chart__empty_notice {
+        background-color: var(--dm-bg-elevated);
+        color: var(--dm-text-secondary);
+      }
+
+      .dops-chart__y-axis-markers > div,
+      .dops-chart__y-axis > div,
+      .dops-chart__x-axis > div {
+        color: var(--dm-text-secondary);
+      }
+    }
+
+    // Apps card
+    .jp-apps-card__top {
+      background-color: var(--dm-bg-elevated);
+      color: var(--dm-text-primary);
+    }
+
+    // Plan features
+    .jp-landing__plan-features-card {
+      background-color: var(--dm-bg-elevated);
+      box-shadow: none;
+    }
+
+    // Recommendations
+    .jp-recommendations-question__main {
+      background: var(--dm-bg-elevated);
+      box-shadow: none;
+      border: 0;
+
+      .jp-checkbox-answer__container {
+        background: var(--dm-bg-surface);
+        border: 0;
+      }
+    }
+
+    .jp-recommendations-summary {
+      background: var(--dm-bg-elevated);
+      box-shadow: none;
+      border: 0;
+      color: var(--dm-text-primary);
+
+      .jp-recommendations-summary__content {
+        background: var(--dm-bg-elevated);
+        color: var(--dm-text-primary);
+      }
+
+      .jp-recommendations-product-card-upsell__padding {
+        background: var(--dm-bg-surface);
+        color: var(--dm-text-primary);
+      }
+    }
+
+    // At a glance
+    .jp-at-a-glance__stats-cta {
+      background-color: var(--dm-bg-elevated);
+      color: var(--dm-text-primary);
+    }
+
+    .jp-at-a-glance__stats-chart {
+      background-color: var(--dm-bg-elevated);
+    }
+
+    // Stats page
+    #jp-stats-wrap {
+      #statchart-box {
+        background-image: none;
+        background-color: var(--dm-bg-surface);
+        color: var(--dm-text-primary);
+        border: 0;
+
+        ul#chartswitch {
+          background-image: none;
+          background-color: var(--dm-bg-elevated);
+
+          li a {
+            background-image: none;
+            background-color: var(--dm-bg-elevated);
+            color: var(--dm-text-primary);
+            border: 0;
+            box-shadow: none;
+
+            &.active,
+            &:hover {
+              background-image: none !important;
+              background-color: var(--dm-bg-active);
+            }
+          }
+        }
+
+        .tickLabels .xAxis > div,
+        .tickLabels .yAxis > div {
+          color: var(--dm-text-secondary);
+        }
+
+        #stats-nuggets ul li {
+          h3, a {
+            text-shadow: none;
+            color: var(--dm-text-primary);
+          }
+        }
+      }
+
+      // Stats meta boxes
+      #wpcom-stats-meta-box-container .postbox .inside {
+        ul.metabox-tabs {
+          background-image: none;
+          background-color: var(--dm-bg-elevated);
+
+          li a {
+            background-image: none;
+            background-color: var(--dm-bg-elevated);
+            color: var(--dm-text-primary);
+            border: 0;
+            box-shadow: none;
+
+            &.active,
+            &:hover {
+              background-image: none !important;
+              background-color: var(--dm-bg-active);
+            }
+          }
+        }
+      }
+    }
+  }
+
+  // Connection screen
+  .jp-connect-full__container {
+    background-color: var(--dm-bg-base);
+    box-shadow: none;
+
+    .jp-connect-full__container-card {
+      background-color: var(--dm-bg-elevated);
+    }
+  }
+
+  .jp-wpcom-connect__content-container {
+    background-color: var(--dm-bg-elevated);
+
+    .jp-connect-illo .jetpack-logo {
+      fill: var(--dm-text-primary);
+    }
+
+    .jp-banner__tos-blurb {
+      color: var(--dm-text-secondary);
+    }
+
+    .dops-button.is-primary {
+      color: #000;
+    }
+  }
+
+  // JITM (Just In Time Messages)
+  .jitm-card {
+    background-color: var(--dm-bg-elevated);
+    color: var(--dm-text-primary);
+    box-shadow: none;
+  }
+
+  .jitm-banner__info .jitm-banner__description,
+  .jitm-banner__info .jitm-banner__title {
+    color: var(--dm-text-primary);
+  }
+
+  .jitm-button,
+  .dops-button {
+    background-color: var(--dm-bg-elevated);
+    color: var(--dm-text-primary);
+  }
+
+  // Dashboard widget
+  #jetpack_summary_widget {
+    .inside #dashboard_stats #stats-info {
+      background-color: var(--dm-bg-surface);
+      color: var(--dm-text-primary);
+    }
+
+    footer {
+      background-color: var(--dm-bg-surface);
+      color: var(--dm-text-primary);
+    }
+  }
+
+  // Settings page — nav, admin page, search
+  // Jetpack uses CSS modules with hashed class prefixes — need !important
+  [class*="jp-admin-page"],
+  .jp-settings-admin-page {
+    background-color: var(--dm-bg-base) !important;
+    color: var(--dm-text-primary) !important;
+  }
+
+  .jp-settings-nav {
+    background-color: var(--dm-bg-surface) !important;
+    border-color: var(--dm-border) !important;
+    color: var(--dm-text-primary) !important;
+
+    .jp-settings-nav__tab,
+    [class*="__tab"] {
+      color: var(--dm-text-secondary) !important;
+
+      &[data-active] {
+        color: var(--dm-text-primary) !important;
+      }
+    }
+
+    [class*="__tab-children"],
+    [class*="__tab"] span {
+      color: inherit !important;
+    }
+
+    [class*="__indicator"] {
+      background-color: var(--dm-accent-muted) !important;
+    }
+  }
+
+  .dops-search {
+    background-color: var(--dm-bg-surface) !important;
+    border-color: var(--dm-border) !important;
+
+    .dops-search__input {
+      background-color: var(--dm-bg-input) !important;
+      color: var(--dm-text-primary) !important;
+    }
+  }
+}

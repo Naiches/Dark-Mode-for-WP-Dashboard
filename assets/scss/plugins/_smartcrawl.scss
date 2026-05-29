@@ -1,0 +1,487 @@
+// SmartCrawl SEO - Dark Mode overrides
+// Uses WPMU DEV Shared UI (SUI) framework — .sui-* classes
+// All overrides need !important due to SUI's high specificity
+
+body.wp-admin.dark-mode {
+
+  .sui-wrap {
+    color: var(--dm-text-primary) !important;
+
+    // Header
+    .sui-header {
+      background-color: transparent !important;
+      border-color: var(--dm-border) !important;
+
+      .sui-header-title {
+        color: var(--dm-text-primary) !important;
+      }
+    }
+
+    // Box (card) containers
+    .sui-box {
+      background-color: var(--dm-bg-surface) !important;
+      border-color: var(--dm-border) !important;
+      box-shadow: none !important;
+      color: var(--dm-text-primary) !important;
+    }
+
+    .sui-box-header {
+      background-color: var(--dm-bg-surface) !important;
+      border-color: var(--dm-border) !important;
+
+      .sui-box-title {
+        color: var(--dm-text-primary) !important;
+      }
+    }
+
+    .sui-box-body {
+      color: var(--dm-text-primary) !important;
+
+      p, li {
+        color: var(--dm-text-primary) !important;
+      }
+
+      small {
+        color: var(--dm-text-secondary) !important;
+      }
+
+      strong {
+        color: var(--dm-text-primary) !important;
+      }
+    }
+
+    .sui-box-footer {
+      background-color: var(--dm-bg-surface) !important;
+      border-color: var(--dm-border) !important;
+      color: var(--dm-text-primary) !important;
+
+      small {
+        color: var(--dm-text-secondary) !important;
+      }
+    }
+
+    // Summary widget
+    .sui-summary {
+      background-color: var(--dm-bg-surface) !important;
+      border-color: var(--dm-border) !important;
+      color: var(--dm-text-primary) !important;
+
+      .sui-summary-segment {
+        border-color: var(--dm-border) !important;
+      }
+
+      .sui-summary-image-space {
+        background-color: var(--dm-bg-elevated) !important;
+      }
+
+      .wds-summary-message {
+        color: var(--dm-text-primary) !important;
+
+        strong, p, small {
+          color: var(--dm-text-primary) !important;
+        }
+      }
+    }
+
+    // Lists
+    .sui-list {
+      li {
+        border-color: var(--dm-border) !important;
+        color: var(--dm-text-primary) !important;
+      }
+
+      .sui-list-label {
+        color: var(--dm-text-primary) !important;
+      }
+
+      .sui-list-detail {
+        color: var(--dm-text-secondary) !important;
+      }
+    }
+
+    // Tags
+    .sui-tag {
+      background-color: var(--dm-bg-elevated) !important;
+      color: var(--dm-text-primary) !important;
+      border-color: var(--dm-border) !important;
+    }
+
+    .sui-tag-inactive,
+    .sui-tag-disabled {
+      background-color: var(--dm-bg-hover) !important;
+      color: var(--dm-text-secondary) !important;
+    }
+
+    .sui-tag-blue {
+      background-color: var(--dm-accent-muted) !important;
+      color: var(--dm-text-primary) !important;
+    }
+
+    .sui-tag-pro {
+      background-color: #7c3aed !important;
+      color: #fff !important;
+    }
+
+    // Buttons
+    .sui-button-ghost {
+      background-color: transparent !important;
+      border-color: var(--dm-border) !important;
+      color: var(--dm-text-primary) !important;
+
+      &:hover {
+        background-color: var(--dm-bg-hover) !important;
+      }
+    }
+
+    .sui-button-blue {
+      background-color: var(--dm-accent-muted) !important;
+      color: var(--dm-text-primary) !important;
+
+      &:hover {
+        background-color: var(--dm-accent) !important;
+      }
+    }
+
+    .sui-button-purple {
+      background-color: #7c3aed !important;
+      color: #fff !important;
+    }
+
+    // Accordions
+    .sui-accordion {
+      border-color: var(--dm-border) !important;
+
+      .sui-accordion-item {
+        background-color: var(--dm-bg-surface) !important;
+        border-color: var(--dm-border) !important;
+      }
+
+      .sui-accordion-item-header {
+        background-color: var(--dm-bg-surface) !important;
+        color: var(--dm-text-primary) !important;
+
+        .sui-accordion-item-title {
+          color: var(--dm-text-primary) !important;
+        }
+      }
+
+      .sui-accordion-item-body {
+        background-color: var(--dm-bg-surface) !important;
+        color: var(--dm-text-primary) !important;
+        border-color: var(--dm-border) !important;
+      }
+    }
+
+    // Tables
+    .sui-table {
+      background-color: var(--dm-bg-surface) !important;
+      color: var(--dm-text-primary) !important;
+
+      thead th {
+        background-color: var(--dm-bg-elevated) !important;
+        color: var(--dm-text-secondary) !important;
+        border-color: var(--dm-border) !important;
+      }
+
+      tbody {
+        th, td {
+          color: var(--dm-text-primary) !important;
+          border-color: var(--dm-border) !important;
+        }
+
+        tr {
+          background-color: var(--dm-bg-surface) !important;
+
+          &:nth-child(even) {
+            background-color: var(--dm-bg-base) !important;
+          }
+        }
+      }
+    }
+
+    // Separators
+    .wds-separator-top {
+      border-color: var(--dm-border) !important;
+    }
+
+    .wds-draw-left-padded {
+      color: var(--dm-text-primary) !important;
+
+      small {
+        color: var(--dm-text-secondary) !important;
+
+        strong {
+          color: var(--dm-text-primary) !important;
+        }
+      }
+    }
+
+    // Notices
+    .sui-notice {
+      background-color: var(--dm-bg-elevated) !important;
+      color: var(--dm-text-primary) !important;
+
+      .sui-notice-content,
+      .sui-notice-message {
+        background-color: var(--dm-bg-elevated) !important;
+        color: var(--dm-text-primary) !important;
+
+        p {
+          color: var(--dm-text-primary) !important;
+        }
+      }
+    }
+
+    .sui-notice-info {
+      background-color: rgba(96, 165, 250, 0.1) !important;
+
+      .sui-notice-content,
+      .sui-notice-message {
+        background-color: transparent !important;
+      }
+    }
+
+    // Toggles
+    .sui-toggle {
+      .sui-toggle-label {
+        color: var(--dm-text-primary) !important;
+      }
+
+      .sui-description {
+        color: var(--dm-text-secondary) !important;
+      }
+    }
+
+    // Upsell rows
+    .sui-upsell-row,
+    .sui-upsell-notice {
+      background-color: var(--dm-bg-elevated) !important;
+      border-color: var(--dm-border) !important;
+      color: var(--dm-text-primary) !important;
+
+      p {
+        color: var(--dm-text-primary) !important;
+      }
+    }
+
+    // Modal
+    .sui-modal .sui-modal-content {
+      background-color: var(--dm-bg-surface) !important;
+      color: var(--dm-text-primary) !important;
+
+      .sui-box {
+        background-color: var(--dm-bg-surface) !important;
+      }
+
+      .sui-box-header {
+        border-color: var(--dm-border) !important;
+
+        .sui-box-title {
+          color: var(--dm-text-primary) !important;
+        }
+      }
+
+      .sui-description {
+        color: var(--dm-text-secondary) !important;
+      }
+
+      .sui-box-footer {
+        border-color: var(--dm-border) !important;
+      }
+    }
+
+    .sui-modal-overlay {
+      background-color: rgba(0, 0, 0, 0.7) !important;
+    }
+
+    // Footer
+    .sui-footer {
+      color: var(--dm-text-secondary) !important;
+      border-color: var(--dm-border) !important;
+    }
+
+    .sui-footer-nav a,
+    .sui-footer-social a {
+      color: var(--dm-text-secondary) !important;
+
+      &:hover {
+        color: var(--dm-text-primary) !important;
+      }
+    }
+
+    // Icons
+    [class*="sui-icon-"],
+    [class*="wds-"] > span[class*="sui-icon-"] {
+      color: var(--dm-text-secondary) !important;
+    }
+
+    // Form fields within SUI
+    .sui-form-control,
+    .sui-multi-checkbox,
+    .sui-form-field .sui-form-control-group {
+      background-color: var(--dm-bg-input) !important;
+      color: var(--dm-text-primary) !important;
+      border-color: var(--dm-border) !important;
+    }
+
+    .sui-form-field {
+      input[type="text"],
+      input[type="url"],
+      input[type="email"],
+      select,
+      textarea {
+        background-color: var(--dm-bg-input) !important;
+        color: var(--dm-text-primary) !important;
+        border-color: var(--dm-border) !important;
+      }
+    }
+
+    // Blocked/pro areas
+    .wds-box-blocked-area {
+      color: var(--dm-text-primary) !important;
+    }
+
+    // Settings rows
+    .sui-box-settings-row {
+      border-color: var(--dm-border) !important;
+
+      .sui-settings-label {
+        color: var(--dm-text-primary) !important;
+      }
+
+      .sui-description {
+        color: var(--dm-text-secondary) !important;
+      }
+
+      .sui-box-settings-col-1,
+      .sui-box-settings-col-2 {
+        color: var(--dm-text-primary) !important;
+      }
+    }
+
+    // Separator selectors
+    .wds-preset-separators .separator-selector {
+      background-color: var(--dm-bg-elevated) !important;
+      border-color: var(--dm-border) !important;
+      color: var(--dm-text-primary) !important;
+    }
+
+    .wds-preset-separators input:checked + .separator-selector {
+      background-color: var(--dm-accent-muted) !important;
+      border-color: var(--dm-accent) !important;
+      color: var(--dm-text-primary) !important;
+    }
+
+    .wds-custom-separator-message {
+      color: var(--dm-text-secondary) !important;
+    }
+
+    // SUI Select2
+    .sui-select.select2-container {
+      .select2-selection {
+        background-color: var(--dm-bg-input) !important;
+        border-color: var(--dm-border) !important;
+        color: var(--dm-text-primary) !important;
+
+        .select2-selection__rendered {
+          color: var(--dm-text-primary) !important;
+        }
+
+        .select2-selection__arrow .sui-icon-chevron-down {
+          color: var(--dm-text-secondary) !important;
+        }
+      }
+    }
+
+    // SUI labels
+    .sui-label {
+      color: var(--dm-text-primary) !important;
+    }
+
+    // Side tabs
+    .sui-side-tabs [data-tabs] label {
+      background-color: var(--dm-bg-elevated) !important;
+      border-color: var(--dm-border) !important;
+      color: var(--dm-text-secondary) !important;
+
+      &.active {
+        background-color: var(--dm-accent-muted) !important;
+        color: var(--dm-text-primary) !important;
+      }
+    }
+
+    .sui-tab-boxed {
+      background-color: var(--dm-bg-surface) !important;
+      border-color: var(--dm-border) !important;
+    }
+
+    // Vertical tabs
+    .sui-vertical-tabs .sui-vertical-tab {
+      background-color: transparent !important;
+      border-color: var(--dm-border) !important;
+
+      a {
+        color: var(--dm-text-secondary) !important;
+
+        &:hover {
+          color: var(--dm-text-primary) !important;
+        }
+      }
+
+      &.current {
+        background-color: var(--dm-bg-surface) !important;
+        border-right-color: var(--dm-bg-surface) !important;
+
+        a {
+          color: var(--dm-text-primary) !important;
+        }
+      }
+    }
+
+    .sui-vertical-tabs {
+      border-color: var(--dm-border) !important;
+    }
+
+    // Google preview
+    .wds-preview-container {
+      background-color: var(--dm-bg-elevated) !important;
+      border-color: var(--dm-border) !important;
+      color: var(--dm-text-primary) !important;
+
+      .wds-preview {
+        background-color: var(--dm-bg-surface) !important;
+        border-color: var(--dm-border) !important;
+      }
+
+      .wds-preview-description {
+        color: var(--dm-text-secondary) !important;
+      }
+    }
+  }
+
+  // SUI Select2 dropdown (rendered at body level, outside .sui-wrap)
+  .sui-select-dropdown {
+    background-color: var(--dm-bg-elevated) !important;
+    border-color: var(--dm-border) !important;
+
+    .select2-results__option {
+      color: var(--dm-text-primary) !important;
+      background-color: var(--dm-bg-elevated) !important;
+
+      &--highlighted {
+        background-color: var(--dm-bg-hover) !important;
+        color: var(--dm-text-primary) !important;
+      }
+
+      &--selected {
+        background-color: var(--dm-bg-active) !important;
+      }
+    }
+
+    .select2-search__field {
+      background-color: var(--dm-bg-input) !important;
+      color: var(--dm-text-primary) !important;
+      border-color: var(--dm-border) !important;
+    }
+  }
+}
